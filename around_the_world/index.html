@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The app's name is written once in this file, here. The wordmark in the
+     header comes from the app-name variable at the top of assets/css/site.css. -->
+<title>Around the World</title>
+<meta name="description" content="A globe of the night side of the Earth. The countries you have visited are the ones with the lights on. No account, no ads, no analytics and no network access.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050811">
+<meta name="referrer" content="no-referrer">
+<!-- Nothing on this site may load from anywhere else, and no script may run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="wrap top">
+  <a class="brand" href="./">
+    <img class="slot slot-icon" src="assets/img/icon.png" width="64" height="64" alt="">
+    <span class="wordmark"></span>
+    <span class="visually-hidden">home</span>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="privacy/">Privacy</a></li>
+      <li><a href="support/">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>The night side of the Earth.</h1>
+      <p class="lede">The countries you have visited are the ones with the lights on.</p>
+      <!-- Store links. Until the app is live each one is a placeholder link:
+           an <a> with no href. When a store page exists, add its href and
+           delete role, aria-disabled and the "coming soon" span. Use the
+           stores' own badge artwork only under their badge guidelines. -->
+      <ul class="stores" aria-label="Where to get the app">
+        <li><a class="store" role="link" aria-disabled="true">App Store <span class="state">coming soon</span></a></li>
+        <li><a class="store" role="link" aria-disabled="true">Google Play <span class="state">coming soon</span></a></li>
+      </ul>
+      <p class="quiet">For iPhone, on iOS 17 or later, and Android phones, on Android 10 or later.</p>
+    </div>
+    <figure class="hero-globe">
+      <img class="slot slot-hero" src="assets/img/hero.png" width="1200" height="1200" alt="A globe of the Earth seen from its night side. The countries marked as visited glow cyan.">
+    </figure>
+  </div>
+
+  <div class="sheet">
+    <div class="wrap">
+      <section class="block idea" aria-labelledby="idea">
+        <h2 id="idea">The idea</h2>
+        <p>It is a globe of the night side of the Earth. Mark a country and it lights up in your colour. Leave the phone alone and the globe turns by itself. When you want to show someone, the app makes a video on your phone: the globe flies from country to country, each one lighting up, and ends on your whole lit-up world.</p>
+        <p>It keeps track of where you have been and where you want to go, and that is all it does.</p>
+      </section>
+
+      <section class="block" aria-labelledby="does">
+        <h2 id="does">What it does</h2>
+        <ul class="does">
+          <li>
+            <div>
+              <h3>Globe</h3>
+              <p>The real Earth from its night side, with every country and territory on it. Zoom in far enough to pick out small islands. In ambient mode it turns by itself when you leave it alone.</p>
+            </div>
+            <figure class="shot">
+              <img class="slot slot-shot" src="assets/img/shot-1.png" width="660" height="1434" loading="lazy" alt="The app's home screen: the globe with visited countries lit, and the count 47 / 193 above it.">
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>Mark</h3>
+              <p>Visited or Want to go. Tap a country, long-press it to mark it visited, or search a list of every country and territory, with flags. Add a year and a note.</p>
+            </div>
+            <figure class="shot shot-half">
+              <img class="slot slot-shot" src="assets/img/shot-2.png" width="660" height="1434" loading="lazy" alt="A country's sheet over the globe, with its flag and name, the Visited and Want to go buttons, the year of the first visit and a note.">
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>Count</h3>
+              <p>Out of the 193 member states of the United Nations, with territories shown beside the number. With your percent of the world, continents, land-area share and years.</p>
+            </div>
+            <figure class="shot shot-half">
+              <img class="slot slot-shot" src="assets/img/shot-3.png" width="660" height="1434" loading="lazy" alt="The stats sheet: a bar for each continent, the share of the world's land area, and countries by year of first visit.">
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>Share</h3>
+              <p>A video tour rendered on your phone: MP4, 9:16 or 1:1, up to 90 seconds, no watermark. Or a still card, in three sizes.</p>
+            </div>
+            <figure class="shot shot-full">
+              <img class="slot slot-shot" src="assets/img/shot-4.png" width="660" height="1434" loading="lazy" alt="The Share screen: a preview of the video tour stopped on one country, with its flag, name and year, above the Render video button.">
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>Keep</h3>
+              <p>Export your countries as a JSON file you own and import it on another phone. Automatic snapshots are there to restore if you make a mistake.</p>
+            </div>
+            <figure class="shot shot-full">
+              <img class="slot slot-shot" src="assets/img/shot-5.png" width="660" height="1434" loading="lazy" alt="Settings: the accent colours and the switches, and under Your data: Export, Import, Restore a snapshot and Reset all data.">
+            </figure>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block promise" aria-labelledby="promise">
+        <div>
+          <h2 id="promise">Nothing leaves your phone unless you send it.</h2>
+          <ul class="checks">
+            <li>No account.</li>
+            <li>No ads and no analytics.</li>
+            <li>No network permission at all. It works offline, always.</li>
+            <li>Your countries are stored on your phone, and in your phone's own backup if you use one.</li>
+            <li>The video, the still card and the export go only where you send them.</li>
+          </ul>
+          <p class="more"><a href="privacy/">Read the privacy policy</a></p>
+        </div>
+        <figure class="shot shot-full">
+          <img class="slot slot-shot" src="assets/img/shot-6.png" width="660" height="1434" loading="lazy" alt="The About screen. Under Privacy it reads: Nothing leaves your phone. There is no account and the app has no network access.">
+        </figure>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy/">Privacy</a></li>
+        <li><a href="support/">Support</a></li>
+      </ul>
+    </nav>
+    <p class="quiet credits">Made with Natural Earth. City lights from NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. NASA does not endorse this app.</p>
+    <p class="quiet credits">Set in Space Grotesk and JetBrains Mono, under the SIL Open Font License: <a href="assets/fonts/SpaceGrotesk-OFL.txt">Space Grotesk licence</a>, <a href="assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono licence</a>. This site has no cookies and no scripts, and loads nothing from other sites.</p>
+  </div>
+</footer>
+</body>
+</html>

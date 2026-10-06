@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The app's name is written once in this file, here. The wordmark in the
+     header comes from the app-name variable at the top of ../assets/css/site.css. -->
+<title>Privacy policy · Around the World</title>
+<meta name="description" content="The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050811">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="wrap top">
+  <a class="brand" href="../">
+    <img class="slot slot-icon" src="../assets/img/icon.png" width="64" height="64" alt="">
+    <span class="wordmark"></span>
+    <span class="visually-hidden">home</span>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="./" aria-current="page">Privacy</a></li>
+      <li><a href="../support/">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="horizon"></div>
+
+<!-- This page is the published form of docs/PRIVACY.md. Keep the two in
+     step, section for section. -->
+<main id="main" class="sheet">
+  <div class="wrap prose">
+    <h1>Privacy policy</h1>
+    <p class="quiet dated">Effective <time datetime="2026-10-06">6 October 2026</time></p>
+
+    <p class="summary">The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet. What you mark stays on your phone unless you send it somewhere yourself.</p>
+
+    <section aria-labelledby="stored">
+      <h2 id="stored">What the app stores, and where</h2>
+      <ul>
+        <li>The countries and territories you mark as Visited or Want to go, with the year and the note you add.</li>
+        <li>Your settings: accent colour, the switches for ambient mode, haptics and labels, your choices on the Share screen, and the name for the share card and the video, if you enter one.</li>
+        <li>Snapshots: up to twelve earlier copies of your countries, saved automatically so that a mistake can be undone.</li>
+        <li>If the file that holds your countries can no longer be read and you choose to start again from a snapshot, the unreadable file is set aside, not deleted. The app keeps at most three such files.</li>
+      </ul>
+      <p>All of it is kept in the app's own storage on your phone. The developer has no copy of it and no way to get one, because the app has no server to send it to.</p>
+    </section>
+
+    <section aria-labelledby="network">
+      <h2 id="network">No network access</h2>
+      <p>The app makes no network connections. On Android it does not ask for the internet permission, so the system would stop it if it tried. iPhone apps are not asked to declare this; the app never connects. It works the same in aeroplane mode.</p>
+    </section>
+
+    <section aria-labelledby="backup">
+      <h2 id="backup">Your phone's own backup</h2>
+      <p>If you have turned on a backup for your phone, the phone may include the app's data in it, as it does for other apps. That backup is run by Apple or Google under their terms. The app plays no part in it and the developer cannot see it.</p>
+      <h3>iPhone</h3>
+      <p>An iCloud Backup, or a backup to a computer, includes the app's data. To leave the app out of iCloud Backup, open Settings, tap your name, then iCloud, find the list of backups in the storage settings, choose this iPhone, and switch the app off in the list of apps. Apple moves these screens between iOS versions; searching Settings for "Backups" finds them. A backup to a computer cannot leave out a single app, but you can encrypt it ("Encrypt local backup" in Finder or iTunes).</p>
+      <h3>Android</h3>
+      <p>Google's backup includes the app's data, and so does a direct transfer when you set up a new phone. Android has no switch for a single app. To stop the backup, open Settings, then Google, then Backup (on some phones: Settings, System, Backup) and turn it off. This turns it off for all your apps.</p>
+      <p>If you would rather keep your own copy, use Export in the app's Settings and store the file where you like.</p>
+    </section>
+
+    <section aria-labelledby="send">
+      <h2 id="send">Things you choose to send</h2>
+      <ul>
+        <li>Export writes your countries, with their years and notes, to a JSON file and hands it to your phone's share sheet.</li>
+        <li>The video tour and the still card are made on your phone and handed to the share sheet. They show the countries you have visited, your count, and your name if you entered one. The video also shows the years you entered. Your notes are never in them.</li>
+      </ul>
+      <p>From the share sheet a file goes only to the app or the person you pick. After that, the privacy policy of whoever receives it applies, not this one.</p>
+      <p>The app keeps a working copy of the last export, video and image in its temporary storage on the phone. That storage is not part of a backup, and the phone clears it when it needs the space.</p>
+    </section>
+
+    <section aria-labelledby="permissions">
+      <h2 id="permissions">Permissions</h2>
+      <p>The app asks for no permissions when you install or open it. On iPhone, if you choose Save Video or Save Image in the share sheet, iOS asks once whether the app may add to your Photos. That permission only lets the app add a file. It cannot see your photos.</p>
+    </section>
+
+    <section aria-labelledby="others">
+      <h2 id="others">Other parties</h2>
+      <p>The app contains no third-party code that collects data: no analytics, no advertising and no crash reporting. The open-source components it is built with run entirely on your phone. They are listed in the app under Settings, About, Open-source licences.</p>
+      <p>Apple and Google run the stores the app comes from. Depending on your own settings with them, they may show the developer figures such as the number of installs and crash reports. Those come from Apple and Google under their privacy policies. The app adds nothing to them.</p>
+    </section>
+
+    <section aria-labelledby="deleting">
+      <h2 id="deleting">Deleting your data</h2>
+      <ul>
+        <li>Reset all data, in Settings, removes your countries and settings. Snapshots are kept on purpose, so that a reset made by mistake can be undone.</li>
+        <li>Deleting the app removes everything it stored on the phone, snapshots included.</li>
+        <li>A copy inside a phone backup stays there until that backup is replaced or you delete it. Android may restore that copy if you install the app again.</li>
+        <li>Files you exported or shared are yours to delete wherever you put them.</li>
+      </ul>
+      <p>Because the developer holds no data about you, there is nothing to request, correct or delete on the developer's side.</p>
+    </section>
+
+    <section aria-labelledby="children">
+      <h2 id="children">Children</h2>
+      <p>The app is not aimed at children. It collects nothing from anyone, children included.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Changes</h2>
+      <p>If this policy changes, the new version is published at the same address with a new date. If a later version of the app handled data differently, this policy would change before that version was released.</p>
+    </section>
+
+    <section aria-labelledby="website">
+      <h2 id="website">This website</h2>
+      <p>The website has no cookies, no analytics and no scripts, and it loads nothing from other sites. It is served by GitHub Pages, which, like any web host, sees the internet address a page is requested from.</p>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>David Prasinos, prasinosdavid@gmail.com</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
+    </nav>
+    <p class="quiet credits">Set in Space Grotesk and JetBrains Mono, under the SIL Open Font License: <a href="../assets/fonts/SpaceGrotesk-OFL.txt">Space Grotesk licence</a>, <a href="../assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono licence</a>. This site has no cookies and no scripts, and loads nothing from other sites.</p>
+  </div>
+</footer>
+</body>
+</html>

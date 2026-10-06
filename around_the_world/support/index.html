@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The app's name is written once in this file, here. The wordmark in the
+     header comes from the app-name variable at the top of ../assets/css/site.css. -->
+<title>Support · Around the World</title>
+<meta name="description" content="How to export, import, restore a snapshot and reset. How the count works, and how borders are drawn.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050811">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="wrap top">
+  <a class="brand" href="../">
+    <img class="slot slot-icon" src="../assets/img/icon.png" width="64" height="64" alt="">
+    <span class="wordmark"></span>
+    <span class="visually-hidden">home</span>
+  </a>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="./" aria-current="page">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="horizon"></div>
+
+<main id="main" class="sheet">
+  <div class="wrap prose">
+    <h1>Support</h1>
+    <p class="summary">Everything here happens on your phone. Settings is the button at the bottom right of the globe, and the parts below are in its list under Your data.</p>
+
+    <nav class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#export">Export</a></li>
+        <li><a href="#import">Import</a></li>
+        <li><a href="#restore">Restore a snapshot</a></li>
+        <li><a href="#reset">Reset</a></li>
+        <li><a href="#unreadable">"Your countries could not be read"</a></li>
+        <li><a href="#counting">The count</a></li>
+        <li><a href="#borders">Borders</a></li>
+        <li><a href="#other">Other questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section id="export" aria-labelledby="export-title">
+      <h2 id="export-title">Export your countries</h2>
+      <ol>
+        <li>Open Settings and tap Export.</li>
+        <li>The app writes a file named like <span class="mono">AroundTheWorld_2026-10-06.json</span> and opens your phone's share sheet.</li>
+        <li>Save it to your files, or send it to yourself.</li>
+      </ol>
+      <p>The file holds every country you have marked, with its status, year and note. It is plain JSON, so you can read it and keep it wherever you like. It does not hold your settings, such as the accent colour.</p>
+    </section>
+
+    <section id="import" aria-labelledby="import-title">
+      <h2 id="import-title">Import a file</h2>
+      <ol>
+        <li>Put the exported file somewhere the phone can reach, such as its files or a message to yourself.</li>
+        <li>Open Settings and tap Import, then pick the file.</li>
+        <li>Read the summary: how many countries the file would add, how many it would update, and how many are unchanged.</li>
+        <li>Tap Apply, or Cancel to change nothing.</li>
+      </ol>
+      <p>An import merges, it does not replace. For each country, whichever record was changed more recently wins, the one on the phone or the one in the file. Just before the import is applied the app saves a snapshot, so you can go back.</p>
+      <p>To move to a new phone, export on the old one and import on the new one.</p>
+    </section>
+
+    <section id="restore" aria-labelledby="restore-title">
+      <h2 id="restore-title">Restore a snapshot</h2>
+      <p>A moment after every change, the app saves a copy of your countries on the phone. It keeps up to ten of these: the five most recent, and the last one from each of the five most recent earlier days. On top of those it keeps the two most recent copies it saved just before an import, a restore or a reset, so there are never more than twelve.</p>
+      <ol>
+        <li>Open Settings and tap Restore a snapshot.</li>
+        <li>Pick one from the list. Each shows when it was saved and how many countries it holds.</li>
+        <li>Choose Merge to keep what you changed after it was saved (for each country, the newer record wins), or Replace everything to put your countries back exactly as they were then.</li>
+      </ol>
+      <p>What you have now is itself kept as a snapshot, so a restore can be undone the same way.</p>
+    </section>
+
+    <section id="reset" aria-labelledby="reset-title">
+      <h2 id="reset-title">Reset all data</h2>
+      <ol>
+        <li>Open Settings and tap Reset all data.</li>
+        <li>Type the word <span class="mono">reset</span> and confirm.</li>
+      </ol>
+      <p>This removes your countries and your settings. Snapshots are kept on purpose, so a reset made by mistake can be undone with Restore a snapshot. To remove everything, snapshots included, delete the app from your phone.</p>
+    </section>
+
+    <section id="unreadable" aria-labelledby="unreadable-title">
+      <h2 id="unreadable-title">If the app says "Your countries could not be read"</h2>
+      <p>This screen takes the place of the globe when the app cannot open the file that holds your countries. It says which of three cases it is.</p>
+      <ul>
+        <li>The file is damaged. The button starts again from the most recent snapshot the app can read, and the screen names that snapshot's day and how many countries it holds before anything happens. What you changed after that snapshot was saved is not in it. If there is no snapshot to read, the list starts empty.</li>
+        <li>The file was saved by a newer version of the app. Update the app and it opens again as it was.</li>
+        <li>The file could not be opened just now. Try again only opens it again and changes nothing in it.</li>
+      </ul>
+      <p>Do not delete the app first: that removes the snapshots, which are what the button starts again from. The button deletes nothing. The file that could not be read is set aside in the app's own storage, where the app keeps at most three such files; the app has no screen that shows them. A file you exported earlier can be imported afterwards.</p>
+    </section>
+
+    <section id="counting" aria-labelledby="counting-title">
+      <h2 id="counting-title">How the count works</h2>
+      <p>The number at the top of the globe is the countries you have visited, out of 193: the member states of the United Nations. The app counts against that one list and has no setting to change it.</p>
+      <ul>
+        <li>Only Visited counts. Want to go never does.</li>
+        <li>Territories, such as Greenland or Puerto Rico, can always be marked, and they light up like any country. They are not part of the number. The app shows them beside it, as "+ 3 territories".</li>
+        <li>The same goes for Vatican City, Palestine, Kosovo and Taiwan, which are not UN member states. They can be marked, and the app counts them with the territories.</li>
+        <li>Disputed areas cannot be marked, so they are in no count.</li>
+      </ul>
+    </section>
+
+    <section id="borders" aria-labelledby="borders-title">
+      <h2 id="borders-title">How borders are drawn</h2>
+      <p>The globe is drawn from Natural Earth, a public-domain map dataset, and follows its borders: de facto, which means the lines as they are held on the ground today. The one exception is Cyprus, which is shown whole. Names are neutral. Where a boundary is disputed, its line is dashed.</p>
+      <p>Disputed areas, such as Somaliland, are shown and named on the globe, but they cannot be marked and they are in no count.</p>
+      <p>Everyone sees the same globe. The app does not change its borders by country or by language, and it takes no position on any dispute.</p>
+    </section>
+
+    <section id="other" aria-labelledby="other-title">
+      <h2 id="other-title">Other questions</h2>
+      <h3>A country is too small to tap</h3>
+      <p>Zoom in: pinch the globe, and small islands grow large enough to tap. Or use the list. Tap the search icon at the bottom of the globe, type the start of the name, and tap the dot at the end of the row to mark it.</p>
+      <h3>The video stopped rendering</h3>
+      <p>A render is cancelled if the app goes to the background. Keep the app open until it finishes, then render again.</p>
+      <h3>Where the video and the still card go</h3>
+      <p>To your phone's share sheet, and from there wherever you send them. The video has no sound. On iPhone, Save Video and Save Image put them in Photos; the first time, iOS asks for permission to add to your library.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>David Prasinos, prasinosdavid@gmail.com</p>
+      <p>The app cannot send a report by itself, because it has no network access. When you write, it helps to say which phone you have and the version shown in Settings, About.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+    <p class="quiet credits">Set in Space Grotesk and JetBrains Mono, under the SIL Open Font License: <a href="../assets/fonts/SpaceGrotesk-OFL.txt">Space Grotesk licence</a>, <a href="../assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono licence</a>. This site has no cookies and no scripts, and loads nothing from other sites.</p>
+  </div>
+</footer>
+</body>
+</html>
