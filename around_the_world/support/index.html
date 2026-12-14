@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The app's name is written once in this file, here. The wordmark in the
      header comes from the app-name variable at the top of ../assets/css/site.css. -->
-<title>Support · Around the World</title>
-<meta name="description" content="How to export, import, restore a snapshot and reset. How the count works, and how borders are drawn.">
+<title>Support · Passportd</title>
+<meta name="description" content="How to stamp countries and places, rate them and keep trips. How to export, import, restore a saved copy and reset. How the count works, and how borders are drawn.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050811">
+<meta name="theme-color" content="#080d0b">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" href="../assets/img/icon.png">
@@ -36,13 +36,17 @@
 <main id="main" class="sheet">
   <div class="wrap prose">
     <h1>Support</h1>
-    <p class="summary">Everything here happens on your phone. Settings is the button at the bottom right of the globe, and the parts below are in its list under Your data.</p>
+    <p class="summary">Everything here happens on your phone. Home has three buttons at the bottom: Search, Add and You. Settings is under You: tap You, then the gear at the top right.</p>
 
     <nav class="toc" aria-label="On this page">
       <ul>
+        <li><a href="#renamed">Around the World is now Passportd</a></li>
+        <li><a href="#stamp">Stamp a country or a place</a></li>
+        <li><a href="#reviews">Stars, reviews and notes</a></li>
+        <li><a href="#trips">Trips</a></li>
         <li><a href="#export">Export</a></li>
         <li><a href="#import">Import</a></li>
-        <li><a href="#restore">Restore a snapshot</a></li>
+        <li><a href="#restore">Restore a saved copy</a></li>
         <li><a href="#reset">Reset</a></li>
         <li><a href="#unreadable">"Your countries could not be read"</a></li>
         <li><a href="#counting">The count</a></li>
@@ -52,14 +56,45 @@
       </ul>
     </nav>
 
+    <section id="renamed" aria-labelledby="renamed-title">
+      <h2 id="renamed-title">Around the World is now Passportd</h2>
+      <p>It is the same app under a new name. Updating keeps the countries you had marked, with their years and notes. What is new: the Earth is NASA's picture of it, and you can stamp the cities and towns inside a country, give stars, write a review and keep your trips.</p>
+    </section>
+
+    <section id="stamp" aria-labelledby="stamp-title">
+      <h2 id="stamp-title">Stamp a country or a place</h2>
+      <ol>
+        <li>On Home, tap Add, then Stamp a country or place.</li>
+        <li>Type the start of a name.</li>
+        <li>Tap Stamp at the end of its row. A country lights up on the Earth in your stamp colour.</li>
+      </ol>
+      <p>You can also tap a country on the Earth to open its page. A stamp is either Visited or Want to go.</p>
+      <p>Places are cities and towns. To stamp one, search for it from Home, or open its country and use Add a place there. Stamping a town stamps its country too. About 35,000 cities and towns come with the app, and it searches them without a connection. If yours is not among them, Search offers to add what you typed as your own place, inside a country.</p>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Stars, reviews and notes</h2>
+      <p>On the page of a country or a place you have been to, tap the stars to give it one to five, and tap Write a review to add your words. You can also add the year you went and a note. A place's stars never change its country's.</p>
+      <p>A review stays on your phone and nobody else can read it. The app has no account and nowhere to post it.</p>
+    </section>
+
+    <section id="trips" aria-labelledby="trips-title">
+      <h2 id="trips-title">Trips</h2>
+      <ol>
+        <li>On Home, tap Add, then Add a trip.</li>
+        <li>Give it a name, dates and stops. A stop is a country or a place.</li>
+      </ol>
+      <p>The trip opens with its route drawn on the Earth, stop by stop. Adding a stop to a trip you took stamps it. A trip you are planning puts its stops on Want to go. Your trips are listed under You, and Home tells them one after another.</p>
+    </section>
+
     <section id="export" aria-labelledby="export-title">
-      <h2 id="export-title">Export your countries</h2>
+      <h2 id="export-title">Export your records</h2>
       <ol>
         <li>Open Settings and tap Export.</li>
-        <li>The app writes a file named like <span class="mono">AroundTheWorld_2026-10-06.json</span> and opens your phone's share sheet.</li>
+        <li>The app writes a file named like <span class="mono">Passportd_2026-12-14.json</span> and opens your phone's share sheet.</li>
         <li>Save it to your files, or send it to yourself.</li>
       </ol>
-      <p>The file holds every country you have marked, with its status, year and note. It is plain JSON, so you can read it and keep it wherever you like. It does not hold your settings, such as the accent colour.</p>
+      <p>The file holds your countries, places and trips, with their years, stars, reviews and notes. It is plain JSON, so you can read it and keep it wherever you like. It does not hold your settings, such as the stamp colour.</p>
     </section>
 
     <section id="import" aria-labelledby="import-title">
@@ -67,22 +102,22 @@
       <ol>
         <li>Put the exported file somewhere the phone can reach, such as its files or a message to yourself.</li>
         <li>Open Settings and tap Import, then pick the file.</li>
-        <li>Read the summary: how many countries the file would add, how many it would update, and how many are unchanged.</li>
+        <li>Read the summary: what the file would add, what it would update, and what is unchanged.</li>
         <li>Tap Apply, or Cancel to change nothing.</li>
       </ol>
-      <p>An import merges, it does not replace. For each country, whichever record was changed more recently wins, the one on the phone or the one in the file. Just before the import is applied the app saves a snapshot, so you can go back.</p>
+      <p>An import merges, it does not replace. For each record, whichever was changed more recently wins, the one on the phone or the one in the file. Just before the import is applied the app saves a copy, so you can go back.</p>
       <p>To move to a new phone, export on the old one and import on the new one.</p>
     </section>
 
     <section id="restore" aria-labelledby="restore-title">
-      <h2 id="restore-title">Restore a snapshot</h2>
-      <p>A moment after every change, the app saves a copy of your countries on the phone. It keeps up to ten of these: the five most recent, and the last one from each of the five most recent earlier days. On top of those it keeps the two most recent copies it saved just before an import, a restore or a reset, so there are never more than twelve.</p>
+      <h2 id="restore-title">Restore a saved copy</h2>
+      <p>A moment after every change, the app saves a copy of your records on the phone. It keeps up to ten of these: the five most recent, and one from each of the five most recent earlier days. On top of those it keeps the two most recent copies it saved just before an import, a restore or a reset, so there are never more than twelve. The privacy policy calls them snapshots.</p>
       <ol>
-        <li>Open Settings and tap Restore a snapshot.</li>
-        <li>Pick one from the list. Each shows when it was saved and how many countries it holds.</li>
-        <li>Choose Merge to keep what you changed after it was saved (for each country, the newer record wins), or Replace everything to put your countries back exactly as they were then.</li>
+        <li>Open Settings and tap Restore a saved copy.</li>
+        <li>Pick one from the list. Each shows when it was saved and what it holds.</li>
+        <li>Choose Merge to keep what you changed after it was saved (for each country, the newer record wins), or Replace everything to put your countries, places and trips back exactly as they were then.</li>
       </ol>
-      <p>What you have now is itself kept as a snapshot, so a restore can be undone the same way.</p>
+      <p>What you have now stays in the list as a saved copy, so a restore can be undone the same way.</p>
     </section>
 
     <section id="reset" aria-labelledby="reset-title">
@@ -91,46 +126,46 @@
         <li>Open Settings and tap Reset all data.</li>
         <li>Type the word <span class="mono">reset</span> and confirm.</li>
       </ol>
-      <p>This removes your countries and your settings. Snapshots are kept on purpose, so a reset made by mistake can be undone with Restore a snapshot. To remove everything, snapshots included, delete the app from your phone.</p>
+      <p>This removes your countries, places, trips and settings. Saved copies are kept on purpose, so a reset made by mistake can be undone with Restore a saved copy. To remove everything, saved copies included, delete the app from your phone.</p>
     </section>
 
     <section id="unreadable" aria-labelledby="unreadable-title">
       <h2 id="unreadable-title">If the app says "Your countries could not be read"</h2>
-      <p>This screen takes the place of the globe when the app cannot open the file that holds your countries. It says which of three cases it is.</p>
+      <p>This screen takes the place of Home when the app cannot open the file that holds your records. It says which of three cases it is. On this screen a saved copy is called a snapshot.</p>
       <ul>
-        <li>The file is damaged. The button starts again from the most recent snapshot the app can read, and the screen names that snapshot's day and how many countries it holds before anything happens. What you changed after that snapshot was saved is not in it. If there is no snapshot to read, the list starts empty.</li>
+        <li>The file is damaged. The button starts again from the most recent saved copy the app can read, and names that copy's day and how many countries it holds before anything happens. What you changed after that copy was saved is not in it. If there is no copy to read, the button starts again with an empty list.</li>
         <li>The file was saved by a newer version of the app. Update the app and it opens again as it was.</li>
         <li>The file could not be opened just now. Try again only opens it again and changes nothing in it.</li>
       </ul>
-      <p>Do not delete the app first: that removes the snapshots, which are what the button starts again from. The button deletes nothing. The file that could not be read is set aside in the app's own storage, where the app keeps at most three such files; the app has no screen that shows them. A file you exported earlier can be imported afterwards.</p>
+      <p>Do not delete the app first: that removes the saved copies, which are what the button starts again from. The button deletes nothing. The file that could not be read is set aside in the app's own storage, where the app keeps at most three such files; the app has no screen that shows them. A file you exported earlier can be imported afterwards.</p>
     </section>
 
     <section id="counting" aria-labelledby="counting-title">
       <h2 id="counting-title">How the count works</h2>
-      <p>The number at the top of the globe is the countries you have visited, out of 193: the member states of the United Nations. The app counts against that one list and has no setting to change it.</p>
+      <p>The number at the top of Home is the countries you have visited, out of 193: the member states of the United Nations. Your places are counted beside it. The app counts against that one list and has no setting to change it.</p>
       <ul>
         <li>Only Visited counts. Want to go never does.</li>
-        <li>Territories, such as Greenland or Puerto Rico, can always be marked, and they light up like any country. They are not part of the number. The app shows them beside it, as "+ 3 territories".</li>
-        <li>The same goes for Vatican City, Palestine, Kosovo and Taiwan, which are not UN member states. They can be marked, and the app counts them with the territories.</li>
-        <li>Disputed areas cannot be marked, so they are in no count.</li>
+        <li>Territories, such as Greenland or Puerto Rico, can always be stamped, and they light up like any country. They are not part of the number. The app counts them apart from the 193.</li>
+        <li>The same goes for Vatican City, Palestine, Kosovo and Taiwan, which are not UN member states. They can be stamped, and the app counts them with the territories.</li>
+        <li>Disputed areas cannot be stamped, so they are in no count.</li>
       </ul>
     </section>
 
     <section id="borders" aria-labelledby="borders-title">
       <h2 id="borders-title">How borders are drawn</h2>
-      <p>The globe is drawn from Natural Earth, a public-domain map dataset, and follows its borders: de facto, which means the lines as they are held on the ground today. The one exception is Cyprus, which is shown whole. Names are neutral. Where a boundary is disputed, its line is dashed.</p>
-      <p>Disputed areas, such as Somaliland, are shown and named on the globe, but they cannot be marked and they are in no count.</p>
-      <p>Everyone sees the same globe. The app does not change its borders by country or by language, and it takes no position on any dispute.</p>
+      <p>The Earth is NASA's picture of it, the Blue Marble. The borders over it come from Natural Earth, a public-domain map dataset, and follow its lines: de facto, which means as they are held on the ground today. The one exception is Cyprus, which is shown whole. Names are neutral. Where a boundary is disputed, its line is dashed.</p>
+      <p>Disputed areas, such as Somaliland, are shown, but they cannot be stamped and they are in no count.</p>
+      <p>Everyone sees the same Earth. The app does not change its borders by country or by language, and it takes no position on any dispute.</p>
     </section>
 
     <section id="other" aria-labelledby="other-title">
       <h2 id="other-title">Other questions</h2>
       <h3>A country is too small to tap</h3>
-      <p>Zoom in: pinch the globe, and small islands grow large enough to tap. Or use the list. Tap the search icon at the bottom of the globe, type the start of the name, and tap the dot at the end of the row to mark it.</p>
+      <p>Zoom in: pinch the Earth, and small islands grow large enough to tap. Or use Search at the bottom of Home: type the start of the name and tap Stamp at the end of the row.</p>
       <h3>The video stopped rendering</h3>
       <p>A render is cancelled if the app goes to the background. Keep the app open until it finishes, then render again.</p>
       <h3>Where the video and the still card go</h3>
-      <p>To your phone's share sheet, and from there wherever you send them. The video has no sound. On iPhone, Save Video and Save Image put them in Photos; the first time, iOS asks for permission to add to your library.</p>
+      <p>Tap You, then Share. Both go to your phone's share sheet, and from there wherever you send them. The video has no sound. Save Video and Save Image put them in Photos; the first time, iOS asks for permission to add to your library.</p>
     </section>
 
     <section id="contact" aria-labelledby="contact-title">

@@ -1,9 +1,10 @@
 /*
-  Night Earth, for the web. The tokens are docs/DESIGN.md section 2; the
-  type is section 3. Three rules carried over from the app:
+  Passportd, for the web. The colours are the app's own dark ones
+  (lib/app/theme/colors.dart) and the accent is its violet stamp colour.
+  Three rules carried over from the app:
 
-  1. Light means "been there". The accent is only ever a 1 px line or text.
-  2. The globe is always underneath. Content sits on a sheet over it.
+  1. Colour means "been there". The accent is only ever a 1 px line or text.
+  2. The Earth is always underneath. Content sits on a sheet over it.
   3. Few words, mono numbers.
 
   No scripts, no requests to other sites: fonts and images are in ../fonts
@@ -13,7 +14,7 @@
 /* The app's name, for the wordmark in every page header. Each page's <title>
    is the only other place it is written. */
 :root {
-  --app-name: "Around the World";
+  --app-name: "Passportd";
 }
 
 @font-face {
@@ -46,15 +47,15 @@
 }
 
 :root {
-  --space: #050811;
-  --surface: #0c1222;
-  --line: #1b2540;
-  --line-strong: #2a3759;
-  --text: #e6edf7;
-  --text2: #727e9d; /* 4.94:1 on space, 4.61:1 on surface */
+  --space: #080d0b;
+  --surface: #0f1613;
+  --line: #25322c;
+  --line-strong: #47594f;
+  --text: #f2f5f2;
+  --text2: #a3b5ac; /* 9.1:1 on space, 8.4:1 on surface */
   --rim: #2e8bc9;
-  --accent: #1fd8c8;
-  --accent-dashed: rgba(31, 216, 200, 0.6);
+  --accent: #a98aff;
+  --accent-dashed: rgba(169, 138, 255, 0.6);
 
   --sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -117,6 +118,11 @@ dd,
 figure {
   margin: 0;
   padding: 0;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--text);
 }
 
 h1,
@@ -260,10 +266,8 @@ code {
 }
 
 /* ---------- Image slots ----------
-   Every slot is an <img> with its width and height set, drawn over a
-   stand-in made of the globe drawing. The stand-in shows while a slot is
-   empty (a transparent placeholder file) and, in browsers that allow it,
-   covers the broken-image mark if a file is missing altogether. */
+   Every slot is an <img> with its width and height set. Until its picture
+   loads, the slot is the page's own ground. */
 
 .slot {
   position: relative;
@@ -284,61 +288,29 @@ code {
   background: inherit;
 }
 
-/* The app icon: space, the globe a little below centre. */
+/* The app icon. */
 .slot-icon {
   width: 32px;
   aspect-ratio: 1;
   border-radius: 22.5%;
   border: 1px solid var(--line);
-  background-image: url("../img/globe.svg");
-  background-position: 50% 62%;
-  background-size: 86% auto;
 }
 
-/* The hero: the globe alone. The mask fades the square render into the page
-   so its corners never show. */
+/* The hero: the Earth alone, as Home shows it. The mask fades the square
+   picture into the page so its corners never show. */
 .slot-hero {
   width: 100%;
   aspect-ratio: 1;
-  background-image: url("../img/globe.svg");
-  background-position: center;
-  background-size: 100% auto;
   -webkit-mask-image: radial-gradient(closest-side, #000 96%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 96%, transparent 100%);
 }
 
-/* A phone screenshot. The stand-in is a diagram of the screen it will show:
-   the globe, the sheet that covers part of it, and the sheet's rows. */
+/* A phone screenshot. */
 .slot-shot {
   width: 100%;
   aspect-ratio: 660 / 1434;
   border-radius: 22px;
   border: 1px solid var(--line-strong);
-  --sheet: 100%;
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 27px,
-      var(--line) 27px,
-      var(--line) 28px
-    ),
-    linear-gradient(
-      to bottom,
-      transparent var(--sheet),
-      var(--line-strong) var(--sheet),
-      var(--line-strong) calc(var(--sheet) + 1px),
-      rgba(12, 18, 34, 0.9) calc(var(--sheet) + 1px)
-    ),
-    url("../img/globe.svg");
-  background-position: 50% 100%, center, 50% 34%;
-  background-size: 78% calc(100% - var(--sheet) - 30px), 100% 100%, 168% auto;
-}
-.shot-half .slot-shot {
-  --sheet: 56%;
-}
-.shot-full .slot-shot {
-  --sheet: 9%;
 }
 
 /* ---------- Home: hero ---------- */
@@ -416,9 +388,15 @@ code {
 
 /* ---------- Inner pages: the planet's horizon ---------- */
 
+/* The top of the Earth, the same picture as the home page's hero, with the
+   sheet riding up over it. The mask is the hero's, so the square never
+   shows. */
 .horizon {
+  --earth: min(100vw, 720px);
   height: clamp(132px, 24vw, 230px);
-  background: url("../img/globe.svg") 50% -46px / max(1180px, 150vw) auto no-repeat;
+  background: url("../img/hero.jpg") 50% 0 / var(--earth) auto no-repeat;
+  -webkit-mask: radial-gradient(closest-side, #000 96%, transparent 100%) 50% 0 / var(--earth) var(--earth) no-repeat;
+  mask: radial-gradient(closest-side, #000 96%, transparent 100%) 50% 0 / var(--earth) var(--earth) no-repeat;
 }
 
 /* ---------- The sheet ---------- */
@@ -430,7 +408,7 @@ code {
   border-top: 1px solid var(--line-strong);
   border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   /* Dark glass where it meets the globe, solid under the text. */
-  background: linear-gradient(to bottom, rgba(12, 18, 34, 0.8), var(--surface) 88px);
+  background: linear-gradient(to bottom, rgba(15, 22, 19, 0.8), var(--surface) 88px);
 }
 .horizon + .sheet {
   margin-top: -44px;

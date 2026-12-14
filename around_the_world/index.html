@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The app's name is written once in this file, here. The wordmark in the
      header comes from the app-name variable at the top of assets/css/site.css. -->
-<title>Around the World</title>
-<meta name="description" content="A globe of the night side of the Earth. The countries you have visited are the ones with the lights on. No account, no ads, no analytics and no network access.">
+<title>Passportd</title>
+<meta name="description" content="A log of the countries, cities and towns you have been to, with stars, reviews and trips, on NASA's picture of the Earth. No account, no ads, no analytics and no network access.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050811">
+<meta name="theme-color" content="#080d0b">
 <meta name="referrer" content="no-referrer">
 <!-- Nothing on this site may load from anywhere else, and no script may run. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
@@ -35,20 +35,17 @@
 <main id="main">
   <div class="wrap hero">
     <div class="hero-copy">
-      <h1>The night side of the Earth.</h1>
-      <p class="lede">The countries you have visited are the ones with the lights on.</p>
-      <!-- Store links. Until the app is live each one is a placeholder link:
-           an <a> with no href. When a store page exists, add its href and
-           delete role, aria-disabled and the "coming soon" span. Use the
-           stores' own badge artwork only under their badge guidelines. -->
+      <h1>Where you have been, on the Earth from orbit.</h1>
+      <p class="lede">Stamp the countries and towns you have been to, give them stars, and keep your trips with their routes. All of it stays on your phone.</p>
+      <!-- The store link is the app's own page, by its Apple ID. Use the
+           store's badge artwork only under its badge guidelines. -->
       <ul class="stores" aria-label="Where to get the app">
-        <li><a class="store" role="link" aria-disabled="true">App Store <span class="state">coming soon</span></a></li>
-        <li><a class="store" role="link" aria-disabled="true">Google Play <span class="state">coming soon</span></a></li>
+        <li><a class="store" href="https://apps.apple.com/app/id6820125002">App Store</a></li>
       </ul>
-      <p class="quiet">For iPhone, on iOS 17 or later, and Android phones, on Android 10 or later.</p>
+      <p class="quiet">For iPhone, on iOS 17 or later. Around the World is now Passportd.</p>
     </div>
     <figure class="hero-globe">
-      <img class="slot slot-hero" src="assets/img/hero.png" width="1200" height="1200" alt="A globe of the Earth seen from its night side. The countries marked as visited glow cyan.">
+      <img class="slot slot-hero" src="assets/img/hero.jpg" width="1200" height="1200" alt="The Earth seen from orbit, turned to Asia and Australia. The countries marked as visited are tinted violet.">
     </figure>
   </div>
 
@@ -56,8 +53,8 @@
     <div class="wrap">
       <section class="block idea" aria-labelledby="idea">
         <h2 id="idea">The idea</h2>
-        <p>It is a globe of the night side of the Earth. Mark a country and it lights up in your colour. Leave the phone alone and the globe turns by itself. When you want to show someone, the app makes a video on your phone: the globe flies from country to country, each one lighting up, and ends on your whole lit-up world.</p>
-        <p>It keeps track of where you have been and where you want to go, and that is all it does.</p>
+        <p>It is a log of the countries you have been to, and the cities and towns inside them, on NASA's picture of the Earth. Stamp a country and it lights up in your stamp colour. Give it stars, write a review if you like, and keep your trips with their stops, their dates and their route.</p>
+        <p>When you want to show someone, the app makes a video on your phone: the Earth turns from country to country, each one lighting up.</p>
       </section>
 
       <section class="block" aria-labelledby="does">
@@ -65,47 +62,47 @@
         <ul class="does">
           <li>
             <div>
-              <h3>Globe</h3>
-              <p>The real Earth from its night side, with every country and territory on it. Zoom in far enough to pick out small islands. In ambient mode it turns by itself when you leave it alone.</p>
+              <h3>The Earth</h3>
+              <p>The Earth from orbit, from NASA's Blue Marble, and a flat map of the world, with every country and territory. Zoom in far enough to pick out small islands.</p>
             </div>
             <figure class="shot">
-              <img class="slot slot-shot" src="assets/img/shot-1.png" width="660" height="1434" loading="lazy" alt="The app's home screen: the globe with visited countries lit, and the count 47 / 193 above it.">
+              <img class="slot slot-shot" src="assets/img/shot-1.jpg" width="660" height="1434" loading="lazy" alt="Home: the Earth with the visited countries tinted violet, and the count 37 of 193 countries, 22 places above it.">
             </figure>
           </li>
           <li>
             <div>
-              <h3>Mark</h3>
-              <p>Visited or Want to go. Tap a country, long-press it to mark it visited, or search a list of every country and territory, with flags. Add a year and a note.</p>
+              <h3>Stamps</h3>
+              <p>Visited or Want to go, for countries and for the cities and towns inside them. Search every country and about 35,000 places, without a connection.</p>
             </div>
-            <figure class="shot shot-half">
-              <img class="slot slot-shot" src="assets/img/shot-2.png" width="660" height="1434" loading="lazy" alt="A country's sheet over the globe, with its flag and name, the Visited and Want to go buttons, the year of the first visit and a note.">
+            <figure class="shot">
+              <img class="slot slot-shot" src="assets/img/shot-2.jpg" width="660" height="1434" loading="lazy" alt="Japan's page: the country tinted violet on the Earth, five stars, Visited in 2019, and its places, Kyoto and Osaka.">
             </figure>
           </li>
           <li>
             <div>
-              <h3>Count</h3>
-              <p>Out of the 193 member states of the United Nations, with territories shown beside the number. With your percent of the world, continents, land-area share and years.</p>
+              <h3>Stars and reviews</h3>
+              <p>One to five stars and a review for each country or place you have been to, with a note and the year you went. Only you can read them.</p>
             </div>
-            <figure class="shot shot-half">
-              <img class="slot slot-shot" src="assets/img/shot-3.png" width="660" height="1434" loading="lazy" alt="The stats sheet: a bar for each continent, the share of the world's land area, and countries by year of first visit.">
+            <figure class="shot">
+              <img class="slot slot-shot" src="assets/img/shot-3.jpg" width="660" height="1434" loading="lazy" alt="Japan's places with their stars, and under them a five-star review and a note.">
             </figure>
           </li>
           <li>
             <div>
-              <h3>Share</h3>
-              <p>A video tour rendered on your phone: MP4, 9:16 or 1:1, up to 90 seconds, no watermark. Or a still card, in three sizes.</p>
+              <h3>Trips</h3>
+              <p>A trip has a name, dates, stops and a note, and its route is drawn on the Earth. Home tells your trips one after another.</p>
             </div>
-            <figure class="shot shot-full">
-              <img class="slot slot-shot" src="assets/img/shot-4.png" width="660" height="1434" loading="lazy" alt="The Share screen: a preview of the video tour stopped on one country, with its flag, name and year, above the Render video button.">
+            <figure class="shot">
+              <img class="slot slot-shot" src="assets/img/shot-4.jpg" width="660" height="1434" loading="lazy" alt="A trip's page, Summer in Australia: the route from Perth to Sydney drawn across the country, and the list of stops.">
             </figure>
           </li>
           <li>
             <div>
-              <h3>Keep</h3>
-              <p>Export your countries as a JSON file you own and import it on another phone. Automatic snapshots are there to restore if you make a mistake.</p>
+              <h3>Your count</h3>
+              <p>Out of the 193 member states of the United Nations, with your places and trips beside it. Territories are counted apart.</p>
             </div>
-            <figure class="shot shot-full">
-              <img class="slot slot-shot" src="assets/img/shot-5.png" width="660" height="1434" loading="lazy" alt="Settings: the accent colours and the switches, and under Your data: Export, Import, Restore a snapshot and Reset all data.">
+            <figure class="shot">
+              <img class="slot slot-shot" src="assets/img/shot-5.jpg" width="660" height="1434" loading="lazy" alt="The You page: 37 countries, 22 places and 4 trips over the Earth, with the Share button.">
             </figure>
           </li>
         </ul>
@@ -116,15 +113,16 @@
           <h2 id="promise">Nothing leaves your phone unless you send it.</h2>
           <ul class="checks">
             <li>No account.</li>
-            <li>No ads and no analytics.</li>
-            <li>No network permission at all. It works offline, always.</li>
-            <li>Your countries are stored on your phone, and in your phone's own backup if you use one.</li>
+            <li>No ads, no analytics and no tracking.</li>
+            <li>No network access. It works offline, always.</li>
+            <li>Your records are stored on your phone, and in your phone's own backup if you use one.</li>
+            <li>Export your countries, places and trips as a JSON file you own, and import it on another phone.</li>
             <li>The video, the still card and the export go only where you send them.</li>
           </ul>
           <p class="more"><a href="privacy/">Read the privacy policy</a></p>
         </div>
-        <figure class="shot shot-full">
-          <img class="slot slot-shot" src="assets/img/shot-6.png" width="660" height="1434" loading="lazy" alt="The About screen. Under Privacy it reads: Nothing leaves your phone. There is no account and the app has no network access.">
+        <figure class="shot">
+          <img class="slot slot-shot" src="assets/img/shot-6.jpg" width="660" height="1434" loading="lazy" alt="Kyoto's page: the town marked on Japan, five stars, Visited in 2019, and a review.">
         </figure>
       </section>
     </div>
@@ -140,7 +138,7 @@
         <li><a href="support/">Support</a></li>
       </ul>
     </nav>
-    <p class="quiet credits">Made with Natural Earth. City lights from NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. NASA does not endorse this app.</p>
+    <p class="quiet credits">Made with Natural Earth. The Earth: NASA Earth Observatory, Blue Marble Next Generation (Reto Stöckli). City lights from NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. Place names and locations: GeoNames (geonames.org), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). NASA does not endorse this app.</p>
     <p class="quiet credits">Set in Space Grotesk and JetBrains Mono, under the SIL Open Font License: <a href="assets/fonts/SpaceGrotesk-OFL.txt">Space Grotesk licence</a>, <a href="assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono licence</a>. This site has no cookies and no scripts, and loads nothing from other sites.</p>
   </div>
 </footer>
