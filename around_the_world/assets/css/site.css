@@ -1,74 +1,56 @@
 /*
-  Passportd, for the web. The colours are the app's own dark ones
-  (lib/app/theme/colors.dart) and the accent is its violet stamp colour.
+  Passportd, for the web. The look is the app's own (docs/DESIGN.md in its
+  repository): dark space, the real Earth, Barlow Condensed for names and
+  headings, the phone's own typeface for everything else.
+
   Three rules carried over from the app:
+  1. Violet means "been there". It is only ever in the pictures.
+  2. White is every action: buttons and links.
+  3. The Earth is always underneath. Long pages are a sheet over it.
 
-  1. Colour means "been there". The accent is only ever a 1 px line or text.
-  2. The Earth is always underneath. Content sits on a sheet over it.
-  3. Few words, mono numbers.
-
-  No scripts, no requests to other sites: fonts and images are in ../fonts
-  and ../img.
+  No scripts, no requests to other sites: fonts and pictures are in ../fonts
+  and ../img. The app has one appearance, dark, and so has this site: it does
+  not follow the reader's light or dark setting.
 */
 
-/* The app's name, for the wordmark in every page header. Each page's <title>
-   is the only other place it is written. */
-:root {
-  --app-name: "Passportd";
-}
-
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/SpaceGrotesk-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/SpaceGrotesk-Medium.ttf") format("truetype");
+  font-family: "Barlow Condensed";
+  src: url("../fonts/BarlowCondensed-Medium.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Barlow Condensed";
+  src: url("../fonts/BarlowCondensed-SemiBold.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
+  font-family: "Barlow Condensed";
+  src: url("../fonts/BarlowCondensed-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
 :root {
+  /* lib/app/theme/colors.dart */
   --space: #080d0b;
-  --surface: #0f1613;
+  --sheet: #0f1613;
+  --field: #1a2420;
   --line: #25322c;
   --line-strong: #47594f;
   --text: #f2f5f2;
-  --text2: #a3b5ac; /* 9.1:1 on space, 8.4:1 on surface */
-  --rim: #2e8bc9;
-  --accent: #a98aff;
-  --accent-dashed: rgba(169, 138, 255, 0.6);
+  --text2: #a3b5ac; /* 9.1:1 on space, 8.4:1 on the sheet */
+  --on-white: #0b100e;
 
-  --sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    "Liberation Mono", monospace;
+  --display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
-  --pad: clamp(20px, 5vw, 48px);
-  --wrap: 1080px;
-  --measure: 60ch;
-  --radius: 10px;
-  --sheet-radius: 16px;
-  /* How far the sheet rides up over the foot of the globe. */
-  --overlap: clamp(36px, 8vw, 104px);
+  --pad: clamp(20px, 5vw, 56px);
+  --wrap: 1120px;
+  --measure: 62ch;
+  --round: 28px; /* the app's sheets */
 }
 
 *,
@@ -87,11 +69,12 @@ html {
 body {
   margin: 0;
   min-width: 300px;
+  overflow-x: clip;
   color: var(--text);
-  font: 400 1.0625rem/1.55 var(--sans);
+  font: 400 1.0625rem/1.55 var(--body);
   -webkit-font-smoothing: antialiased;
-  /* A sparse, still star field on space. Two tiles of different sizes, so
-     the repeat does not read as a pattern. */
+  /* A sparse, still star field. Two tiles of different sizes, so the repeat
+     does not read as a pattern. */
   background-color: var(--space);
   background-image:
     radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
@@ -113,77 +96,77 @@ h3,
 p,
 ul,
 ol,
-dl,
-dd,
-figure {
+figure,
+blockquote {
   margin: 0;
   padding: 0;
 }
 
-strong {
-  font-weight: 500;
-  color: var(--text);
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 h1,
-h2,
-h3 {
-  font-weight: 500;
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 1.15rem + 6.4vw, 5.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.028em;
+  font-size: min(3.5rem, 15vw);
+  line-height: 0.96;
+}
+@media (min-width: 600px) {
+  h1 {
+    font-size: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);
+  }
 }
 
 h2 {
-  font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.25rem);
-  line-height: 1.14;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.125rem, 1.75rem + 1.7vw, 3.125rem);
+  line-height: 1.02;
 }
 
 h3 {
   font-size: 1.0625rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 p,
-li,
-dd {
+li {
   max-width: var(--measure);
   text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 a {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--line-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 a:hover {
-  color: var(--accent);
+  text-decoration-color: var(--text);
 }
-a:focus-visible,
-summary:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-.mono,
-code {
-  font-family: var(--mono);
-  font-size: 0.92em;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
 .quiet {
   color: var(--text2);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
@@ -192,11 +175,9 @@ code {
   width: 1px;
   height: 1px;
   margin: -1px;
-  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
 .wrap {
@@ -206,16 +187,15 @@ code {
   padding-inline: var(--pad);
 }
 
-/* Skip link: off screen until it has focus. */
+/* Off screen until it has focus. */
 .skip {
   position: absolute;
   left: var(--pad);
   top: -4rem;
   z-index: 10;
   padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  background: var(--field);
+  border-radius: 12px;
 }
 .skip:focus {
   top: 12px;
@@ -224,8 +204,9 @@ code {
 /* ---------- Header ---------- */
 
 .top {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px 20px;
@@ -235,505 +216,494 @@ code {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-height: 48px;
-  font-weight: 500;
+  font: 600 1.625rem/1 var(--display);
   text-decoration: none;
 }
-.brand:hover {
-  color: var(--text);
-}
-.brand .wordmark::before {
-  content: var(--app-name);
+.brand img {
+  width: 40px;
+  border-radius: 22.5%;
 }
 
-.top nav ul {
+.top ul,
+.foot ul {
   display: flex;
-  gap: 4px 22px;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   list-style: none;
 }
-.top nav a {
+.top ul {
+  flex-wrap: nowrap;
+}
+@media (max-width: 359px) {
+  .top ul {
+    gap: 16px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 1.5rem;
+  }
+  .brand img {
+    width: 32px;
+  }
+}
+.top nav a,
+.foot nav a {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  color: var(--text2);
   text-decoration-color: transparent;
 }
 .top nav a:hover,
+.foot nav a:hover,
 .top nav a[aria-current="page"] {
-  color: var(--text);
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--text);
 }
 
-/* ---------- Image slots ----------
-   Every slot is an <img> with its width and height set. Until its picture
-   loads, the slot is the page's own ground. */
-
-.slot {
-  position: relative;
-  display: block;
-  max-width: 100%;
-  height: auto;
-  color: transparent; /* the alt text is for people who cannot see the slot */
-  font-size: 0;
-  object-fit: cover;
-  background-color: var(--space);
-  background-repeat: no-repeat;
-}
-.slot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-}
-
-/* The app icon. */
-.slot-icon {
-  width: 32px;
-  aspect-ratio: 1;
-  border-radius: 22.5%;
-  border: 1px solid var(--line);
-}
-
-/* The hero: the Earth alone, as Home shows it. The mask fades the square
-   picture into the page so its corners never show. */
-.slot-hero {
-  width: 100%;
-  aspect-ratio: 1;
-  -webkit-mask-image: radial-gradient(closest-side, #000 96%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 96%, transparent 100%);
-}
-
-/* A phone screenshot. */
-.slot-shot {
-  width: 100%;
-  aspect-ratio: 660 / 1434;
-  border-radius: 22px;
-  border: 1px solid var(--line-strong);
-}
-
-/* ---------- Home: hero ---------- */
+/* ---------- Home: the first screen ---------- */
 
 .hero {
-  display: grid;
-  align-items: center;
-  gap: clamp(8px, 4vw, 56px);
-  padding-block: clamp(20px, 6vw, 72px) 0;
+  position: relative;
+  overflow-x: clip;
 }
 
-.hero-copy .lede {
-  margin-top: clamp(16px, 2.4vw, 28px);
-  max-width: 26ch;
-  font-size: clamp(1.1875rem, 1rem + 0.9vw, 1.5rem);
-  line-height: 1.35;
-  color: var(--text);
+.hero-words {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(20px, 6vw, 40px);
 }
 
-.stores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: clamp(24px, 3.4vw, 40px);
-  list-style: none;
+.lede {
+  margin-top: 22px;
+  max-width: 34ch;
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  line-height: 1.45;
 }
 
-/* A store link that has nowhere to go yet. Dashed, like "Want to go". */
-.store {
+.get {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  min-width: 132px;
-  min-height: 56px;
-  padding: 8px 16px;
-  border: 1px dashed var(--accent-dashed);
-  border-radius: var(--radius);
-  color: var(--text);
+  min-height: 54px;
+  margin-top: 28px;
+  padding: 10px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--on-white);
+  font-weight: 600;
   text-decoration: none;
-  line-height: 1.25;
 }
-.store[href] {
-  border-style: solid;
-  border-color: var(--accent);
+.get:hover {
+  background: #dfe6e1;
 }
-.store .state {
-  color: var(--text2);
-  font-size: 0.8125rem;
+.get:focus-visible {
+  border-radius: 999px;
 }
-
-.hero-copy .quiet {
+.lede ~ .quiet {
   margin-top: 16px;
 }
 
-.hero-globe {
-  justify-self: center;
-  width: min(100% + 2 * var(--pad), 640px);
-  margin-inline: calc(-1 * var(--pad));
+/* The Earth is a square picture with nothing round it, so the stars show.
+   It sinks into space at its foot. */
+.earth {
+  width: 150vw;
+  max-width: 760px;
+  margin: clamp(8px, 4vw, 24px) 0 0 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 1 / 0.8;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 98%);
+  mask-image: linear-gradient(#000 62%, transparent 98%);
+}
+.earth img {
+  width: 100%;
+  max-width: none;
 }
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    min-height: clamp(600px, 66vw, 860px);
+    margin-top: -76px;
+    padding-top: 76px;
   }
-  .hero-globe {
-    width: 100%;
-    max-width: 640px;
-    margin-inline: 0;
+  .hero-words {
+    padding-top: clamp(64px, 11vw, 152px);
+    padding-bottom: 96px;
   }
-  /* Side by side, only the globe goes under the sheet. */
-  .hero-copy {
-    padding-bottom: calc(var(--overlap) + 40px);
+  .hero-words > * {
+    max-width: 52%;
+  }
+  .hero-words .lede {
+    margin-top: 28px;
+    max-width: min(31ch, 42%);
+  }
+  .earth {
+    position: absolute;
+    top: 46px;
+    left: 47vw;
+    width: clamp(620px, 68vw, 960px);
+    max-width: none;
+    margin: 0;
+    transform: none;
+    aspect-ratio: auto;
+    height: calc(100% - 46px);
   }
 }
 
-/* ---------- Inner pages: the planet's horizon ---------- */
+/* ---------- Home: what it does ---------- */
 
-/* The top of the Earth, the same picture as the home page's hero, with the
-   sheet riding up over it. The mask is the hero's, so the square never
-   shows. */
+.panels {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/* A panel is one of the app's sheets. The phone in it goes on below its edge. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--sheet);
+}
+.panel-words {
+  padding: clamp(28px, 5vw, 52px) clamp(24px, 4vw, 48px) 0;
+}
+.panel-words p {
+  margin-top: 14px;
+  max-width: 46ch;
+  color: var(--text2);
+}
+.panel .phone {
+  width: min(78%, 292px);
+  margin: auto auto 0;
+}
+.panel-words:has(+ .phone) {
+  margin-bottom: 36px;
+}
+
+.phone {
+  padding: 7px 7px 0;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 46px 46px 0 0;
+  background: #000;
+}
+.phone img {
+  width: 100%;
+  border-radius: 39px 39px 0 0;
+}
+
+.panel .plate {
+  margin: auto;
+  padding: 32px clamp(20px, 3vw, 36px) clamp(28px, 4vw, 44px);
+}
+.panel .plate img {
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .panel.wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel.wide .panel-words {
+    flex: 1 1 52%;
+    margin-bottom: 0;
+    padding-block: 48px;
+  }
+  .panel.wide .phone {
+    flex: 0 0 auto;
+    width: min(38%, 320px);
+    margin: 56px clamp(24px, 9vw, 120px) 0 0;
+    align-self: flex-end;
+  }
+}
+
+/* A memory, as you would write one. */
+.memory {
+  display: grid;
+  gap: 32px;
+  padding-block: clamp(72px, 11vw, 136px);
+}
+.memory .panel-words {
+  padding: 0;
+}
+.memory blockquote {
+  font: 500 clamp(1.75rem, 1.4rem + 1.6vw, 2.625rem) / 1.16 var(--display);
+  text-wrap: balance;
+}
+.memory figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 20px;
+  color: var(--text2);
+}
+.memory .stars {
+  display: block;
+  width: 118px;
+  height: 20px;
+  fill: #a98aff;
+}
+@media (min-width: 900px) {
+  .memory {
+    grid-template-columns: 5fr 6fr;
+    gap: 72px;
+    align-items: center;
+  }
+}
+
+/* The two closing words: show it, or keep it. */
+.close {
+  display: grid;
+  gap: 56px;
+  padding-block: clamp(72px, 11vw, 128px);
+}
+.close p {
+  margin-top: 16px;
+  color: var(--text2);
+}
+.close p a {
+  color: var(--text);
+}
+@media (min-width: 760px) {
+  .close {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
+}
+
+/* ---------- Support and privacy: a sheet over the Earth ---------- */
+
 .horizon {
-  --earth: min(100vw, 720px);
-  height: clamp(132px, 24vw, 230px);
-  background: url("../img/hero.jpg") 50% 0 / var(--earth) auto no-repeat;
-  -webkit-mask: radial-gradient(closest-side, #000 96%, transparent 100%) 50% 0 / var(--earth) var(--earth) no-repeat;
-  mask: radial-gradient(closest-side, #000 96%, transparent 100%) 50% 0 / var(--earth) var(--earth) no-repeat;
+  --earth: max(125vw, 760px);
+  height: clamp(150px, 21vw, 250px);
+  margin-top: -20px;
+  background: url("../img/earth-1000.webp") 50% 0 / var(--earth) auto no-repeat;
 }
-
-/* ---------- The sheet ---------- */
+@media (min-width: 700px) {
+  .horizon {
+    background-image: url("../img/earth-1800.webp");
+  }
+}
 
 .sheet {
   position: relative;
-  margin-top: calc(-1 * var(--overlap));
-  padding-block: 44px 0;
-  border-top: 1px solid var(--line-strong);
-  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-  /* Dark glass where it meets the globe, solid under the text. */
-  background: linear-gradient(to bottom, rgba(15, 22, 19, 0.8), var(--surface) 88px);
-}
-.horizon + .sheet {
-  margin-top: -44px;
-}
-/* The drag handle. Nothing drags; it says "sheet". */
-.sheet::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 36px;
-  height: 4px;
-  margin-left: -18px;
-  border-radius: 2px;
-  background: var(--line-strong);
+  margin-top: -40px;
+  padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px);
+  border-radius: var(--round) var(--round) 0 0;
+  background: var(--sheet);
 }
 
-.block {
-  padding-block: clamp(36px, 6vw, 72px);
-}
-.block + .block {
-  border-top: 1px solid var(--line);
-}
-.block > h2 + * {
-  margin-top: clamp(16px, 2.4vw, 24px);
-}
-.block p + p {
-  margin-top: 0.9em;
-}
-
-.idea p {
-  font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.3125rem);
-  line-height: 1.5;
-}
-
-/* ---------- What it does: five rows ---------- */
-
-.does {
-  margin-top: clamp(20px, 3vw, 36px);
-  list-style: none;
-}
-.does > li {
-  display: grid;
-  gap: 20px;
-  max-width: none;
-  padding-block: 28px;
-  border-top: 1px solid var(--line);
-}
-.does > li:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-.does > li:last-child {
-  padding-bottom: 0;
-}
-.does h3 + p {
-  margin-top: 6px;
-  color: var(--text2);
-}
-.shot {
-  width: min(58vw, 208px);
-}
-
-@media (min-width: 700px) {
-  .does > li {
-    grid-template-columns: minmax(0, 1fr) 208px;
-    align-items: center;
-    gap: 48px;
-    padding-block: 36px;
-  }
-  .shot {
-    width: 208px;
-  }
-}
-@media (min-width: 1060px) {
-  /* Wide screens: the five screens stand side by side, each over its words.
-     The words still come first in the document. */
-  .does {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 32px;
-  }
-  .does > li {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 20px;
-    padding-block: 0;
-    border-top: 0;
-  }
-  .does h3 + p {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-  .shot {
-    width: 100%;
-  }
-}
-
-/* ---------- The privacy promise ---------- */
-
-.promise {
-  display: grid;
-  gap: 32px;
-}
-.promise .checks {
-  display: grid;
-  gap: 0;
-  margin-top: 24px;
-  list-style: none;
-}
-.promise .checks li {
-  padding-block: 14px;
-  border-top: 1px solid var(--line);
-}
-.promise .checks li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.promise .more {
-  margin-top: 24px;
-}
-@media (min-width: 700px) {
-  .promise {
-    grid-template-columns: minmax(0, 1fr) 208px;
-    align-items: center;
-    gap: 48px;
-  }
-}
-@media (min-width: 1000px) {
-  .promise {
-    grid-template-columns: minmax(0, 1fr) 248px;
-    gap: 96px;
-  }
-  .promise .shot {
-    width: 248px;
-  }
-}
-
-/* ---------- Prose pages: privacy and support ---------- */
-
-.prose {
-  padding-block: clamp(20px, 4vw, 44px) clamp(36px, 6vw, 72px);
-}
 .prose h1 {
-  font-size: clamp(2.125rem, 1.5rem + 3.2vw, 3.5rem);
-  line-height: 1.06;
-}
-.prose .dated {
-  margin-top: 14px;
+  font-size: clamp(3rem, 2.2rem + 3.4vw, 5rem);
 }
 .prose .summary {
-  margin-top: clamp(20px, 3vw, 32px);
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  margin-top: 18px;
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
   line-height: 1.45;
 }
+.prose .dated {
+  margin-top: 12px;
+}
 .prose section {
-  margin-top: clamp(36px, 5vw, 56px);
-  padding-top: clamp(28px, 4vw, 40px);
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 16px;
+  scroll-margin-top: 20px;
+}
+.prose section + section {
+  margin-top: clamp(44px, 5vw, 60px);
 }
 .prose h2 {
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  font-size: clamp(1.75rem, 1.6rem + 0.7vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.08;
 }
 .prose h3 {
-  margin-top: 28px;
+  margin-top: 26px;
 }
-.prose p,
-.prose ul,
-.prose ol,
-.prose dl {
-  margin-top: 14px;
+.prose section p,
+.prose section ul,
+.prose section ol {
+  margin-top: 13px;
 }
-.prose ul,
-.prose ol {
-  padding-left: 1.3em;
+.prose section h3 + p {
+  margin-top: 4px;
+}
+.prose section ul,
+.prose section ol {
+  padding-left: 1.35em;
 }
 .prose li + li {
-  margin-top: 8px;
+  margin-top: 7px;
 }
 .prose li::marker {
   color: var(--text2);
-  font-family: var(--mono);
-  font-size: 0.86em;
+  font-variant-numeric: tabular-nums;
+}
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--field);
+  font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
 }
 
 /* "On this page". */
 .toc {
-  margin-top: clamp(20px, 3vw, 32px);
+  margin-top: 32px;
+}
+.toc p {
+  color: var(--text2);
+  font-size: 0.9375rem;
 }
 .toc ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-  margin-top: 6px;
-  padding-left: 0;
+  margin-top: 0;
+  padding: 0;
   list-style: none;
 }
 .toc li + li {
   margin-top: 0;
 }
 .toc a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 44px;
+  padding-block: 7px;
+  line-height: 1.3;
+  text-decoration-color: transparent;
+}
+.toc a:hover {
+  text-decoration-color: var(--text);
+}
+.answers {
+  margin-top: 44px;
 }
 
-/* Something the owner still has to fill in. Dashed: not there yet. */
-.placeholder {
-  max-width: var(--measure);
-  padding: 14px 16px;
-  border: 1px dashed var(--accent-dashed);
-  border-radius: var(--radius);
+@media (max-width: 999px) {
+  .toc {
+    columns: 2;
+    column-gap: 28px;
+    padding-block: 22px 14px;
+    border-block: 1px solid var(--line);
+  }
+  .toc div {
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+}
+@media (min-width: 1000px) {
+  .columns {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 96px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .toc {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    margin-top: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .toc div + div {
+    margin-top: 20px;
+  }
+  .toc a {
+    min-height: 34px;
+    padding-block: 3px;
+    font-size: 0.9375rem;
+  }
+  .answers {
+    margin-top: 0;
+  }
 }
 
 /* ---------- Footer ---------- */
 
-/* Outside <main>, so it is the page's footer landmark, but drawn as the
-   last part of the sheet. */
 .foot {
-  background: var(--surface);
-}
-.foot .wrap {
-  padding-block: 32px 44px;
-}
-.foot .wrap::before {
-  content: "";
-  display: block;
-  margin-bottom: 28px;
+  padding-block: 28px 48px;
   border-top: 1px solid var(--line);
 }
-.foot nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-  list-style: none;
-}
-.foot nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.foot .credits {
+.foot .quiet {
   margin-top: 12px;
+  max-width: 78ch;
+  font-size: 0.875rem;
 }
-.foot .credits + .credits {
-  margin-top: 8px;
+.foot .quiet a {
+  color: inherit;
 }
-.foot .credits a {
-  color: var(--text2);
-}
-.foot .credits a:hover {
-  color: var(--accent);
+.sheet + .foot {
+  background: var(--sheet);
 }
 
 /* ---------- Preferences ---------- */
 
-/* The one moment of motion: the globe arrives. Nothing else moves. */
+/* The one moment of motion: the Earth arrives. Nothing else moves. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-globe .slot-hero {
-    animation: arrive 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .earth img {
+    animation: arrive 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   @keyframes arrive {
     from {
       opacity: 0;
-      transform: scale(0.965);
-    }
-    to {
-      opacity: 1;
-      transform: none;
+      transform: scale(0.96) rotate(-3deg);
     }
   }
-  a,
-  .store {
-    transition: color 150ms, border-color 150ms, text-decoration-color 150ms;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .sheet {
-    background: var(--surface);
+  a {
+    transition: text-decoration-color 150ms, background-color 150ms;
   }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --text2: #a9b4cf;
-    --line: #3a4a6b;
-    --line-strong: #5a6a8e;
-    --accent-dashed: var(--accent);
+    --text2: #ccd6d0;
+    --line: #6b8279;
+    --line-strong: #a3b5ac;
   }
 }
 
 @media (forced-colors: active) {
-  .slot,
-  .sheet,
-  .store,
-  .placeholder {
+  .panel,
+  .get {
     border: 1px solid CanvasText;
-  }
-  .slot {
-    color: CanvasText;
-    font-size: 0.875rem;
   }
 }
 
 @media print {
-  body {
-    background: #fff;
-    color: #000;
+  body,
+  .sheet,
+  .panel,
+  .foot {
+    background: none !important;
+  }
+  body,
+  a,
+  .quiet,
+  .panel-words p,
+  .close p,
+  .memory figcaption,
+  .toc p {
+    color: #000 !important;
+  }
+  .horizon,
+  .earth,
+  .phone,
+  .plate,
+  .skip,
+  .get {
+    display: none;
   }
   .sheet {
     margin-top: 0;
-    background: none;
-    border: 0;
-  }
-  .horizon,
-  .hero-globe,
-  .shot,
-  .skip {
-    display: none;
-  }
-  a,
-  .quiet,
-  .does h3 + p {
-    color: #000;
   }
 }

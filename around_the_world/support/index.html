@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- The app's name is written once in this file, here. The wordmark in the
-     header comes from the app-name variable at the top of ../assets/css/site.css. -->
 <title>Support · Passportd</title>
-<meta name="description" content="How to stamp countries and places, rate them and keep trips. How to export, import, restore a saved copy and reset. How the count works, and how borders are drawn.">
+<meta name="description" content="How to add countries, cities, trips, photos and US states in Passportd, put the widget on your Home Screen, share your globe, move to a new phone and delete everything.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080d0b">
 <meta name="referrer" content="no-referrer">
+<!-- Nothing on this site may load from anywhere else, and no script may run. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
@@ -19,14 +20,14 @@
 
 <header class="wrap top">
   <a class="brand" href="../">
-    <img class="slot slot-icon" src="../assets/img/icon.png" width="64" height="64" alt="">
-    <span class="wordmark"></span>
+    <img src="../assets/img/icon.webp" width="120" height="120" alt="">
+    Passportd
     <span class="visually-hidden">home</span>
   </a>
   <nav aria-label="Pages">
     <ul>
-      <li><a href="../privacy/">Privacy</a></li>
       <li><a href="./" aria-current="page">Support</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
     </ul>
   </nav>
 </header>
@@ -36,143 +37,226 @@
 <main id="main" class="sheet">
   <div class="wrap prose">
     <h1>Support</h1>
-    <p class="summary">Everything here happens on your phone. Home has three buttons at the bottom: Search, Add and You. Settings is under You: tap You, then the gear at the top right.</p>
+    <p class="summary">How to do things in Passportd. If your question isn’t here, write to <a href="mailto:prasinosdavid@gmail.com">prasinosdavid@gmail.com</a>.</p>
 
-    <nav class="toc" aria-label="On this page">
-      <ul>
-        <li><a href="#renamed">Around the World is now Passportd</a></li>
-        <li><a href="#stamp">Stamp a country or a place</a></li>
-        <li><a href="#reviews">Stars, reviews and notes</a></li>
-        <li><a href="#trips">Trips</a></li>
-        <li><a href="#export">Export</a></li>
-        <li><a href="#import">Import</a></li>
-        <li><a href="#restore">Restore a saved copy</a></li>
-        <li><a href="#reset">Reset</a></li>
-        <li><a href="#unreadable">"Your countries could not be read"</a></li>
-        <li><a href="#counting">The count</a></li>
-        <li><a href="#borders">Borders</a></li>
-        <li><a href="#other">Other questions</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="columns">
+      <nav class="toc" aria-label="On this page">
+        <div>
+          <p id="toc-add">Add</p>
+          <ul aria-labelledby="toc-add">
+            <li><a href="#countries">Countries</a></li>
+            <li><a href="#cities">Cities and towns</a></li>
+            <li><a href="#want-to-go">Places you want to go</a></li>
+            <li><a href="#memories">Photos, stars and memories</a></li>
+            <li><a href="#trips">Trips</a></li>
+            <li><a href="#states">US states</a></li>
+          </ul>
+        </div>
+        <div>
+          <p id="toc-show">See and show</p>
+          <ul aria-labelledby="toc-show">
+            <li><a href="#widget">The widget</a></li>
+            <li><a href="#share">Share a picture or a video</a></li>
+          </ul>
+        </div>
+        <div>
+          <p id="toc-data">Your data</p>
+          <ul aria-labelledby="toc-data">
+            <li><a href="#new-phone">Move to a new phone</a></li>
+            <li><a href="#restore">Go back to a saved copy</a></li>
+            <li><a href="#reset">Delete everything</a></li>
+            <li><a href="#unreadable">Countries that won’t open</a></li>
+          </ul>
+        </div>
+        <div>
+          <p id="toc-know">Good to know</p>
+          <ul aria-labelledby="toc-know">
+            <li><a href="#counting">How countries are counted</a></li>
+            <li><a href="#borders">How borders are drawn</a></li>
+            <li><a href="#renamed">Coming from an older version</a></li>
+            <li><a href="#other">Other questions</a></li>
+            <li><a href="#contact">Write to me</a></li>
+          </ul>
+        </div>
+      </nav>
 
-    <section id="renamed" aria-labelledby="renamed-title">
-      <h2 id="renamed-title">Around the World is now Passportd</h2>
-      <p>It is the same app under a new name. Updating keeps the countries you had marked, with their years and notes. What is new: the Earth is NASA's picture of it, and you can stamp the cities and towns inside a country, give stars, write a review and keep your trips.</p>
-    </section>
+      <div class="answers">
+        <section id="countries" aria-labelledby="countries-title">
+          <h2 id="countries-title">Add the countries you’ve been to</h2>
+          <p>The first time you open Passportd, it asks where you’ve been. Tap the flags of your countries (tap one again to take it back), then tap <b>Show my globe</b>. You can also skip this and do it later.</p>
+          <p>To add a country later:</p>
+          <ol>
+            <li>On Home, tap <b>Add a country or city</b>.</li>
+            <li>Type the first letters of its name.</li>
+            <li>Tap <b>+ Add</b> at the end of its row. It lights up on your globe.</li>
+          </ol>
+          <p>You can also tap a country on the globe to open its page, and tap <b>Visited</b> there. To add many at once, tap <b>Add a country or city</b>, then <b>Add several countries</b>.</p>
+          <p>Added the wrong one? Tap <b>Undo</b> in the message that appears. Later on, open the country’s page, tap the three dots and choose <b>Remove from visited</b>. The year, photos and memory you gave it are kept, in case you add it back.</p>
+        </section>
 
-    <section id="stamp" aria-labelledby="stamp-title">
-      <h2 id="stamp-title">Stamp a country or a place</h2>
-      <ol>
-        <li>On Home, tap Add, then Stamp a country or place.</li>
-        <li>Type the start of a name.</li>
-        <li>Tap Stamp at the end of its row. A country lights up on the Earth in your stamp colour.</li>
-      </ol>
-      <p>You can also tap a country on the Earth to open its page. A stamp is either Visited or Want to go.</p>
-      <p>Places are cities and towns. To stamp one, search for it from Home, or open its country and use Add a place there. Stamping a town stamps its country too. About 35,000 cities and towns come with the app, and it searches them without a connection. If yours is not among them, Search offers to add what you typed as your own place, inside a country.</p>
-    </section>
+        <section id="cities" aria-labelledby="cities-title">
+          <h2 id="cities-title">Add cities and towns</h2>
+          <p>Search for a city the same way you search for a country. Or open its country, and add it there under <b>Cities and towns</b>. Adding a city adds its country too.</p>
+          <p>About 35,000 cities and towns come with the app, so this works without a connection. If yours isn’t among them, type its name and tap <b>Add “…” as your own place</b>. The app asks which country it’s in. A place you add this way is in your lists, but it has no dot on the globe.</p>
+        </section>
 
-    <section id="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">Stars, reviews and notes</h2>
-      <p>On the page of a country or a place you have been to, tap the stars to give it one to five, and tap Write a review to add your words. You can also add the year you went and a note. A place's stars never change its country's.</p>
-      <p>A review stays on your phone and nobody else can read it. The app has no account and nowhere to post it.</p>
-    </section>
+        <section id="want-to-go" aria-labelledby="want-to-go-title">
+          <h2 id="want-to-go-title">Places you want to go</h2>
+          <p>Open the page of a country or a city and tap <b>Want to go</b>. Countries on this list shine in gold on the globe, and they aren’t counted until you’ve been. When you have, tap <b>Visited</b>.</p>
+        </section>
 
-    <section id="trips" aria-labelledby="trips-title">
-      <h2 id="trips-title">Trips</h2>
-      <ol>
-        <li>On Home, tap Add, then Add a trip.</li>
-        <li>Give it a name, dates and stops. A stop is a country or a place.</li>
-      </ol>
-      <p>The trip opens with its route drawn on the Earth, stop by stop. Adding a stop to a trip you took stamps it. A trip you are planning puts its stops on Want to go. Your trips are listed under You, and Home tells them one after another.</p>
-    </section>
+        <section id="memories" aria-labelledby="memories-title">
+          <h2 id="memories-title">Photos, stars and memories</h2>
+          <p>On the page of a country or a city you’ve been to, you can add:</p>
+          <ul>
+            <li>the year you were there</li>
+            <li>one to five stars</li>
+            <li>up to ten photos</li>
+            <li>a memory: what you want to remember, in your own words</li>
+          </ul>
+          <p>Trips can have photos too. Only you can see any of this, and a city’s stars never change its country’s.</p>
+          <p>The app gets only the photos you choose, never the rest of your library. It keeps its own copy of each one, made smaller and without the location. If you delete the photo from your library, the copy in the app stays. If you delete the copy in the app, the photo in your library stays.</p>
+        </section>
 
-    <section id="export" aria-labelledby="export-title">
-      <h2 id="export-title">Export your records</h2>
-      <ol>
-        <li>Open Settings and tap Export.</li>
-        <li>The app writes a file named like <span class="mono">Passportd_2026-12-14.json</span> and opens your phone's share sheet.</li>
-        <li>Save it to your files, or send it to yourself.</li>
-      </ol>
-      <p>The file holds your countries, places and trips, with their years, stars, reviews and notes. It is plain JSON, so you can read it and keep it wherever you like. It does not hold your settings, such as the stamp colour.</p>
-    </section>
+        <section id="trips" aria-labelledby="trips-title">
+          <h2 id="trips-title">Trips</h2>
+          <ol>
+            <li>On Home, tap <b>Add a country or city</b>, then <b>Add a trip</b>.</li>
+            <li>Give it a name, dates and stops. A stop is a country or a city.</li>
+          </ol>
+          <p>The route is drawn on the Earth, stop by stop. The stops of a trip you’ve taken are added to your visited places. The stops of a trip you’re planning go on <b>Want to go</b>.</p>
+          <p>Your trips are listed under <b>You</b>. Home shows them one after another, and when a trip comes round again a year later, it shows that one first.</p>
+        </section>
 
-    <section id="import" aria-labelledby="import-title">
-      <h2 id="import-title">Import a file</h2>
-      <ol>
-        <li>Put the exported file somewhere the phone can reach, such as its files or a message to yourself.</li>
-        <li>Open Settings and tap Import, then pick the file.</li>
-        <li>Read the summary: what the file would add, what it would update, and what is unchanged.</li>
-        <li>Tap Apply, or Cancel to change nothing.</li>
-      </ol>
-      <p>An import merges, it does not replace. For each record, whichever was changed more recently wins, the one on the phone or the one in the file. Just before the import is applied the app saves a copy, so you can go back.</p>
-      <p>To move to a new phone, export on the old one and import on the new one.</p>
-    </section>
+        <section id="states" aria-labelledby="states-title">
+          <h2 id="states-title">US states</h2>
+          <p>Open the page of the United States and find <b>States</b>. Tap a state, on the map or in the list, to mark it as visited. Tap it again to take it back. You can also search for a state by name, like a country.</p>
+          <p>The app keeps the two in step: marking a state adds the United States to your countries, and adding a city in the United States marks its state.</p>
+          <p>Washington, D.C. is on the map and you can mark it. It isn’t a state, so it isn’t in the count of 50.</p>
+        </section>
 
-    <section id="restore" aria-labelledby="restore-title">
-      <h2 id="restore-title">Restore a saved copy</h2>
-      <p>A moment after every change, the app saves a copy of your records on the phone. It keeps up to ten of these: the five most recent, and one from each of the five most recent earlier days. On top of those it keeps the two most recent copies it saved just before an import, a restore or a reset, so there are never more than twelve. The privacy policy calls them snapshots.</p>
-      <ol>
-        <li>Open Settings and tap Restore a saved copy.</li>
-        <li>Pick one from the list. Each shows when it was saved and what it holds.</li>
-        <li>Choose Merge to keep what you changed after it was saved (for each country, the newer record wins), or Replace everything to put your countries, places and trips back exactly as they were then.</li>
-      </ol>
-      <p>What you have now stays in the list as a saved copy, so a restore can be undone the same way.</p>
-    </section>
+        <section id="widget" aria-labelledby="widget-title">
+          <h2 id="widget-title">Put the widget on your Home Screen</h2>
+          <p>The widget shows your globe and how many countries you’ve been to. The wider one also names the country you visited last.</p>
+          <ol>
+            <li>Open Passportd once, so the widget has your countries.</li>
+            <li>Touch and hold an empty spot on your Home Screen until the icons move.</li>
+            <li>Tap <b>Edit</b> at the top, then <b>Add Widget</b>. On iOS 17, tap the plus sign instead.</li>
+            <li>Search for Passportd, choose a size and tap <b>Add Widget</b>.</li>
+          </ol>
+          <p>There’s a small round one for the Lock Screen too, with your number of countries. Touch and hold the Lock Screen, tap <b>Customize</b>, then <b>Lock Screen</b>, and tap the space under the clock.</p>
+          <p>The widget follows the app: add a country, and it changes by itself.</p>
+        </section>
 
-    <section id="reset" aria-labelledby="reset-title">
-      <h2 id="reset-title">Reset all data</h2>
-      <ol>
-        <li>Open Settings and tap Reset all data.</li>
-        <li>Type the word <span class="mono">reset</span> and confirm.</li>
-      </ol>
-      <p>This removes your countries, places, trips and settings. Saved copies are kept on purpose, so a reset made by mistake can be undone with Restore a saved copy. To remove everything, saved copies included, delete the app from your phone.</p>
-    </section>
+        <section id="share" aria-labelledby="share-title">
+          <h2 id="share-title">Share a picture or a video</h2>
+          <ol>
+            <li>On Home, tap <b>Share</b>.</li>
+            <li>Choose <b>Picture</b> or <b>Video</b>.</li>
+            <li>Tap <b>Share picture</b>, or <b>Make video</b>, and pick where it goes.</li>
+          </ol>
+          <p>The picture is your globe with the names of your countries. If you like numbers, switch on <b>Show % of the world</b> under it. To put your name on it, go to Settings, <b>Name on your picture</b>.</p>
+          <p>The video takes a little while to make. Keep the app open until it’s ready: if you leave, it stops, and you can start it again. It has no sound.</p>
+          <p>To keep either of them on your phone, choose <b>Save Image</b> or <b>Save Video</b> in the share sheet. The first time, iOS asks whether the app may add to your Photos.</p>
+        </section>
 
-    <section id="unreadable" aria-labelledby="unreadable-title">
-      <h2 id="unreadable-title">If the app says "Your countries could not be read"</h2>
-      <p>This screen takes the place of Home when the app cannot open the file that holds your records. It says which of three cases it is. On this screen a saved copy is called a snapshot.</p>
-      <ul>
-        <li>The file is damaged. The button starts again from the most recent saved copy the app can read, and names that copy's day and how many countries it holds before anything happens. What you changed after that copy was saved is not in it. If there is no copy to read, the button starts again with an empty list.</li>
-        <li>The file was saved by a newer version of the app. Update the app and it opens again as it was.</li>
-        <li>The file could not be opened just now. Try again only opens it again and changes nothing in it.</li>
-      </ul>
-      <p>Do not delete the app first: that removes the saved copies, which are what the button starts again from. The button deletes nothing. The file that could not be read is set aside in the app's own storage, where the app keeps at most three such files; the app has no screen that shows them. A file you exported earlier can be imported afterwards.</p>
-    </section>
+        <section id="new-phone" aria-labelledby="new-phone-title">
+          <span id="export"></span><span id="import"></span>
+          <h2 id="new-phone-title">Move to a new phone</h2>
+          <h3>The easy way: let your iPhone do it</h3>
+          <p>When you set up your new iPhone from the old one, or from a backup in iCloud or on your computer, Passportd comes along with everything in it, photos included.</p>
+          <h3>With a file</h3>
+          <ol>
+            <li>On the old phone, tap <b>You</b>, then the gear to open Settings, and tap <b>Export to a file</b>.</li>
+            <li>Save the file or send it to yourself. It’s called something like <code>Passportd_2026-12-21.json</code>.</li>
+            <li>On the new phone, open Settings in Passportd, tap <b>Import from a file</b> and pick it.</li>
+            <li>The app shows what the file would add. Tap <b>Import</b>, or <b>Cancel</b> to change nothing.</li>
+          </ol>
+          <p>The file holds your countries, cities, US states and trips, with their years, stars, memories and notes. It’s also a good thing to keep somewhere safe now and then.</p>
+          <p><strong>Your photos aren’t in the file.</strong> They stay on the phone they were added on. Settings, such as your map colour, aren’t in it either. If you want the photos on the new phone too, use the easy way above. Or open each one on the old phone and send it to yourself with <b>Share photo</b>.</p>
+          <p>An import only adds and updates, it doesn’t remove anything. If the phone and the file both have the same country, the one you changed last wins.</p>
+        </section>
 
-    <section id="counting" aria-labelledby="counting-title">
-      <h2 id="counting-title">How the count works</h2>
-      <p>The number at the top of Home is the countries you have visited, out of 193: the member states of the United Nations. Your places are counted beside it. The app counts against that one list and has no setting to change it.</p>
-      <ul>
-        <li>Only Visited counts. Want to go never does.</li>
-        <li>Territories, such as Greenland or Puerto Rico, can always be stamped, and they light up like any country. They are not part of the number. The app counts them apart from the 193.</li>
-        <li>The same goes for Vatican City, Palestine, Kosovo and Taiwan, which are not UN member states. They can be stamped, and the app counts them with the territories.</li>
-        <li>Disputed areas cannot be stamped, so they are in no count.</li>
-      </ul>
-    </section>
+        <section id="restore" aria-labelledby="restore-title">
+          <h2 id="restore-title">Go back to a saved copy</h2>
+          <p>A moment after every change, the app saves a copy of your countries, cities, states and trips on the phone. If something went wrong, you can go back to one:</p>
+          <ol>
+            <li>Open Settings and tap <b>Restore a saved copy</b>.</li>
+            <li>Pick one from the list. Each shows when it was saved and what it holds.</li>
+            <li>Choose <b>Merge</b> to bring back what’s missing and keep everything you’ve changed since. Or choose <b>Replace everything</b> to put it all back exactly as it was.</li>
+          </ol>
+          <p>What you have now stays in the list as a saved copy, so you can undo this the same way. Photos aren’t part of these copies.</p>
+          <p>The app keeps the five newest copies and one from each of the five most recent days before them. It also keeps the last two it saved just before an import, a restore or a reset. That makes twelve at the most.</p>
+        </section>
 
-    <section id="borders" aria-labelledby="borders-title">
-      <h2 id="borders-title">How borders are drawn</h2>
-      <p>The Earth is NASA's picture of it, the Blue Marble. The borders over it come from Natural Earth, a public-domain map dataset, and follow its lines: de facto, which means as they are held on the ground today. The one exception is Cyprus, which is shown whole. Names are neutral. Where a boundary is disputed, its line is dashed.</p>
-      <p>Disputed areas, such as Somaliland, are shown, but they cannot be stamped and they are in no count.</p>
-      <p>Everyone sees the same Earth. The app does not change its borders by country or by language, and it takes no position on any dispute.</p>
-    </section>
+        <section id="reset" aria-labelledby="reset-title">
+          <h2 id="reset-title">Delete everything</h2>
+          <ol>
+            <li>Open Settings and tap <b>Reset all data</b>.</li>
+            <li>Type <code>reset</code> and confirm.</li>
+          </ol>
+          <p>This removes your countries, cities, states, trips, settings and photos from the app. <strong>The photos are gone for good.</strong> The rest stays in the saved copies, on purpose, so a reset made by mistake can be undone.</p>
+          <p>To remove the saved copies as well, delete the app from your phone. If your phone makes backups, a copy stays in the backup until it’s replaced or you delete it. Files, pictures and videos you’ve shared stay wherever you sent them.</p>
+        </section>
 
-    <section id="other" aria-labelledby="other-title">
-      <h2 id="other-title">Other questions</h2>
-      <h3>A country is too small to tap</h3>
-      <p>Zoom in: pinch the Earth, and small islands grow large enough to tap. Or use Search at the bottom of Home: type the start of the name and tap Stamp at the end of the row.</p>
-      <h3>The video stopped rendering</h3>
-      <p>A render is cancelled if the app goes to the background. Keep the app open until it finishes, then render again.</p>
-      <h3>Where the video and the still card go</h3>
-      <p>Tap You, then Share. Both go to your phone's share sheet, and from there wherever you send them. The video has no sound. Save Video and Save Image put them in Photos; the first time, iOS asks for permission to add to your library.</p>
-    </section>
+        <section id="unreadable" aria-labelledby="unreadable-title">
+          <h2 id="unreadable-title">If the app says “Your countries couldn’t be opened”</h2>
+          <p>You see this when the app can’t open the file that holds your records. <strong>Don’t delete the app.</strong> Deleting it also deletes the saved copies, which are what brings your countries back.</p>
+          <p>The screen tells you which of these it is:</p>
+          <ul>
+            <li>The file is damaged. The button starts again from the newest saved copy the app can open, and says which day it’s from and how many countries it holds. Anything you changed after that isn’t in it. If there’s no copy, your list starts empty.</li>
+            <li>A newer version of Passportd saved the file. Update the app, and everything is back as it was.</li>
+            <li>The file wouldn’t open just now. Tap <b>Try again</b>. That changes nothing in it.</li>
+          </ul>
+          <p>The button deletes nothing. The damaged file is set aside on the phone. If you exported a file earlier, you can import it afterwards.</p>
+        </section>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p>David Prasinos, prasinosdavid@gmail.com</p>
-      <p>The app cannot send a report by itself, because it has no network access. When you write, it helps to say which phone you have and the version shown in Settings, About.</p>
-    </section>
+        <section id="counting" aria-labelledby="counting-title">
+          <h2 id="counting-title">How countries are counted</h2>
+          <p>The number on Home is the countries you’ve visited, out of 193: the member states of the United Nations.</p>
+          <ul>
+            <li>Only Visited counts. Want to go never does.</li>
+            <li>Territories, such as Greenland or Puerto Rico, can be added and light up like any country. They’re counted separately.</li>
+            <li>So are Vatican City, Palestine, Kosovo and Taiwan, which aren’t member states of the United Nations.</li>
+            <li>Disputed areas are on the map, but they can’t be marked as visited.</li>
+          </ul>
+        </section>
+
+        <section id="borders" aria-labelledby="borders-title">
+          <h2 id="borders-title">How borders are drawn</h2>
+          <p>Borders follow who controls an area today, as the public map data of Natural Earth draws them. The one exception is Cyprus, which is shown whole. Names are neutral, and disputed borders are dashed.</p>
+          <p>Everyone sees the same Earth, in every country and every language. The app takes no side in any dispute.</p>
+        </section>
+
+        <section id="renamed" aria-labelledby="renamed-title">
+          <h2 id="renamed-title">Coming from an older version</h2>
+          <p>Everything you had is still there, under plainer names. A stamp is now simply a country you’ve visited. A review is now a memory. Your years, stars and notes are kept as they were, and a note you wrote stays where you wrote it.</p>
+          <p>If you knew the app as Around the World, this is the same app with a new name.</p>
+        </section>
+
+        <section id="other" aria-labelledby="other-title">
+          <h2 id="other-title">Other questions</h2>
+          <h3>A country is too small to tap</h3>
+          <p>Spread two fingers on the globe to zoom in until it’s big enough. Or find it by name with <b>Add a country or city</b>.</p>
+          <h3>Can I change the violet?</h3>
+          <p>Yes. In Settings, <b>Map colour</b>, choose violet, red or blue.</p>
+          <h3>The globe keeps turning</h3>
+          <p>In Settings, switch off <b>Globe moves by itself</b>.</p>
+          <h3>Do I need an account, or a connection?</h3>
+          <p>Neither. The app has no accounts and never goes online.</p>
+          <h3>Which phones, which languages?</h3>
+          <p>Any iPhone with iOS 17 or later. The app isn’t on Android. It speaks English, Spanish, German, French, Italian, Portuguese and Greek, and follows the language of your phone. The names of cities and towns are mostly in English.</p>
+          <h3>How do I rate the app?</h3>
+          <p>In Settings, tap <b>Rate Passportd</b>. It opens the app’s page in the App Store. Thank you: it helps other people find it.</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Write to me</h2>
+          <p>I’m David Prasinos, and I make Passportd. Write to <a href="mailto:prasinosdavid@gmail.com">prasinosdavid@gmail.com</a> with a question, a problem or an idea.</p>
+          <p>The app can’t send a report by itself, because it never goes online. If something is wrong, it helps to say which iPhone you have and which version of the app, which you’ll find in Settings, <b>About</b>.</p>
+        </section>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -182,9 +266,10 @@
       <ul>
         <li><a href="../">Home</a></li>
         <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="https://apps.apple.com/app/id6820125002">App Store</a></li>
       </ul>
     </nav>
-    <p class="quiet credits">Set in Space Grotesk and JetBrains Mono, under the SIL Open Font License: <a href="../assets/fonts/SpaceGrotesk-OFL.txt">Space Grotesk licence</a>, <a href="../assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono licence</a>. This site has no cookies and no scripts, and loads nothing from other sites.</p>
+    <p class="quiet">Headings are set in Barlow Condensed, under the <a href="../assets/fonts/BarlowCondensed-OFL.txt">SIL Open Font License</a>. The Earth: NASA Earth Observatory, Blue Marble Next Generation (Reto Stöckli). NASA doesn’t endorse this app. This site has no cookies and no scripts, and loads nothing from other sites.</p>
   </div>
 </footer>
 </body>

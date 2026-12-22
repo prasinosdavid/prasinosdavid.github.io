@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- The app's name is written once in this file, here. The wordmark in the
-     header comes from the app-name variable at the top of ../assets/css/site.css. -->
 <title>Privacy policy · Passportd</title>
-<meta name="description" content="The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet.">
+<meta name="description" content="The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet. Your countries, trips, memories and photos stay on your phone.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080d0b">
 <meta name="referrer" content="no-referrer">
+<!-- Nothing on this site may load from anywhere else, and no script may run. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="icon" type="image/png" href="../assets/img/icon.png">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
@@ -19,14 +20,14 @@
 
 <header class="wrap top">
   <a class="brand" href="../">
-    <img class="slot slot-icon" src="../assets/img/icon.png" width="64" height="64" alt="">
-    <span class="wordmark"></span>
+    <img src="../assets/img/icon.webp" width="120" height="120" alt="">
+    Passportd
     <span class="visually-hidden">home</span>
   </a>
   <nav aria-label="Pages">
     <ul>
-      <li><a href="./" aria-current="page">Privacy</a></li>
       <li><a href="../support/">Support</a></li>
+      <li><a href="./" aria-current="page">Privacy</a></li>
     </ul>
   </nav>
 </header>
@@ -39,85 +40,129 @@
 <main id="main" class="sheet">
   <div class="wrap prose">
     <h1>Privacy policy</h1>
-    <p class="quiet dated">Effective <time datetime="2026-12-14">14 December 2026</time></p>
+    <p class="quiet dated">Effective <time datetime="2026-12-21">21 December 2026</time></p>
+    <p class="summary">The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet. Your countries, trips, memories and photos stay on your phone unless you send them somewhere yourself.</p>
 
-    <p class="summary">The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet. What you mark stays on your phone unless you send it somewhere yourself.</p>
+    <div class="columns">
+      <nav class="toc" aria-label="On this page">
+        <ul>
+          <li><a href="#stored">What the app stores</a></li>
+          <li><a href="#photos">Your photos</a></li>
+          <li><a href="#widget">The widget</a></li>
+          <li><a href="#network">No network access</a></li>
+          <li><a href="#backup">Your phone’s own backup</a></li>
+          <li><a href="#send">Things you choose to send</a></li>
+        </ul>
+        <ul>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#rating">Ratings</a></li>
+          <li><a href="#others">Other parties</a></li>
+          <li><a href="#deleting">Deleting your data</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-    <section aria-labelledby="stored">
-      <h2 id="stored">What the app stores, and where</h2>
-      <ul>
-        <li>The countries and territories you mark as Visited or Want to go, with the year, the stars, the review and the note you add.</li>
-        <li>The cities and towns inside countries that you mark the same way, with the same year, stars, review and note, and the name, region and position the app needs to show each one. The list of about 35,000 cities and towns the app offers comes with the app itself (from GeoNames). A place you add yourself is kept with the name you gave it.</li>
-        <li>The trips you make: the name, the dates, the countries and places in it and their order, and a note.</li>
-        <li>Your settings: stamp colour, the switches for ambient mode and labels, your choices on the Share screen, and the name for the share card and the video, if you enter one.</li>
-        <li>The last eight things you opened from Search, so you can find them again.</li>
-        <li>Snapshots: up to twelve earlier copies of your records, saved automatically so that a mistake can be undone.</li>
-        <li>If the file that holds your records can no longer be read and you choose to start again from a snapshot, the unreadable file is set aside, not deleted. The app keeps at most three such files.</li>
-      </ul>
-      <p>All of it is kept in the app's own storage on your phone. The developer has no copy of it and no way to get one, because the app has no server to send it to. A review you write is for you alone: nobody else can read it.</p>
-    </section>
+      <div class="answers">
+        <section id="stored" aria-labelledby="stored-title">
+          <h2 id="stored-title">What the app stores, and where</h2>
+          <ul>
+            <li>The countries and territories you mark as Visited or Want to go, with the year, the stars, the memory and the note you add.</li>
+            <li>The cities and towns you mark the same way, with the same details, and the name, region and position the app needs to show each one. The list of about 35,000 cities and towns comes with the app itself (from GeoNames). A place you add yourself is kept with the name you gave it.</li>
+            <li>The US states you mark, with the year if you add one.</li>
+            <li>The trips you make: the name, the dates, the countries and places in it and their order, and a note.</li>
+            <li>The photos you add to a country, a place or a trip. More about them below.</li>
+            <li>Your settings: map colour, the switches in Settings, your choices on the Share screen, and the name for your picture and video, if you enter one. Also a few things the app keeps for itself, such as the days it was opened, so that it asks for a rating at most once.</li>
+            <li>The last eight things you opened from Search, so you can find them again.</li>
+            <li>Saved copies: up to twelve earlier copies of your records, without the photos, saved automatically so that a mistake can be undone.</li>
+            <li>If the file that holds your records can no longer be read and you choose to start again from a saved copy, the unreadable file is set aside, not deleted. The app keeps at most three such files.</li>
+          </ul>
+          <p>All of it is kept in the app’s own storage on your phone. The developer has no copy of it and no way to get one, because the app has no server to send it to. A memory you write is for you alone: nobody else can read it.</p>
+        </section>
 
-    <section aria-labelledby="network">
-      <h2 id="network">No network access</h2>
-      <p>The app makes no network connections. It works the same in aeroplane mode. The links in Settings, About (this policy and the support page) open in your browser, which is not part of the app.</p>
-    </section>
+        <section id="photos" aria-labelledby="photos-title">
+          <h2 id="photos-title">Your photos</h2>
+          <p>When you add a photo, iOS shows its own photo picker and hands the app only the photos you choose. The app can’t see the rest of your library.</p>
+          <p>The app keeps its own copy of each photo you choose. The copy is made smaller, and everything hidden in the file is left out: the location, the time and the camera. The original in your library isn’t changed.</p>
+          <p>The copies stay in the app’s storage on your phone. They leave it only in your phone’s own backup, if you have one, or when you share one yourself. They’re never in an exported file, in a saved copy, in the widget, or in the picture and the video you make on the Share screen.</p>
+        </section>
 
-    <section aria-labelledby="backup">
-      <h2 id="backup">Your phone's own backup</h2>
-      <p>If you have turned on a backup for your phone, the phone may include the app's data in it, as it does for other apps. That backup is run by Apple under its terms. The app plays no part in it and the developer cannot see it.</p>
-      <p>An iCloud Backup, or a backup to a computer, includes the app's data. To leave the app out of iCloud Backup, open Settings, tap your name, then iCloud, find the list of backups in the storage settings, choose this iPhone, and switch the app off in the list of apps. Apple moves these screens between iOS versions; searching Settings for "Backups" finds them. If you would rather keep your own copy, use Export in the app's Settings and store the file where you like.</p>
-    </section>
+        <section id="widget" aria-labelledby="widget-title">
+          <h2 id="widget-title">The widget</h2>
+          <p>For the widget, the app keeps a picture of your globe, how many countries you’ve been to and the name of the latest one, in a folder that only the app and its widget can read. If you put the widget on your Home Screen or Lock Screen, anyone who sees the screen can see them. It never shows your places, trips, dates, memories, notes or photos.</p>
+        </section>
 
-    <section aria-labelledby="send">
-      <h2 id="send">Things you choose to send</h2>
-      <ul>
-        <li><strong>Export</strong> writes your countries, places and trips, with their years, stars, reviews and notes, to a file and hands it to your phone's share sheet.</li>
-        <li><strong>The video tour and the still card</strong> are made on your phone and handed to the share sheet. They show the countries you have visited, your count, and your name if you entered one. The video also shows the years you entered. Your notes and reviews are never in them.</li>
-      </ul>
-      <p>From the share sheet a file goes only to the app or the person you pick. After that, the privacy policy of whoever receives it applies, not this one. The app keeps a working copy of the last export, video and image in its temporary storage on the phone, which is not part of a backup and which the phone clears when it needs the space.</p>
-    </section>
+        <section id="network" aria-labelledby="network-title">
+          <h2 id="network-title">No network access</h2>
+          <p>The app makes no network connections. It works the same in aeroplane mode. The links in Settings, About (this policy and the support page) open in your browser, which isn’t part of the app. Rate Passportd opens the App Store.</p>
+        </section>
 
-    <section aria-labelledby="permissions">
-      <h2 id="permissions">Permissions</h2>
-      <p>The app asks for no permissions when you install or open it. If you choose Save Video or Save Image in the share sheet, iOS asks once whether the app may add to your Photos. That permission only lets the app add a file. It cannot see your photos.</p>
-    </section>
+        <section id="backup" aria-labelledby="backup-title">
+          <h2 id="backup-title">Your phone’s own backup</h2>
+          <p>If you’ve turned on iCloud Backup, or you back up your iPhone to a computer, that backup includes the app’s data, your photos in the app among it, as it does for other apps. The backup is run by Apple under its terms. The app plays no part in it, and the developer can’t see it.</p>
+          <p>To leave the app out of iCloud Backup, open your iPhone’s Settings, tap your name, then iCloud, find the list of backups in the storage settings, choose this iPhone, and switch the app off in the list of apps. Apple moves these screens between iOS versions; searching Settings for “Backups” finds them. If you’d rather keep your own copy, use Export to a file in the app’s Settings, and store the file where you like. Photos aren’t in that file.</p>
+        </section>
 
-    <section aria-labelledby="others">
-      <h2 id="others">Other parties</h2>
-      <p>The app contains no third-party code that collects data: no analytics, no advertising and no crash reporting. The open-source components it is built with run on your phone. They are listed in the app under Settings, About, Open-source licences.</p>
-      <p>Apple runs the store the app comes from. Depending on your own settings with Apple, it may show the developer figures such as the number of installs and crash reports. Those come from Apple under its privacy policy. The app adds nothing to them.</p>
-    </section>
+        <section id="send" aria-labelledby="send-title">
+          <h2 id="send-title">Things you choose to send</h2>
+          <ul>
+            <li><strong>Export to a file</strong> writes your countries, places, US states and trips, with their years, stars, memories and notes, to a file and hands it to your phone’s share sheet. Your photos aren’t in it.</li>
+            <li><strong>The picture and the video</strong> are made on your phone and handed to the share sheet. They show the countries you’ve visited and their names, how many there are, and your name if you entered one. If you switch it on, the picture also says how much of the world that is, or how many US states you’ve been to. The video also shows the years you entered. Your memories, notes and photos are never in them.</li>
+            <li><strong>One of your photos</strong> goes to the share sheet only when you open it and share it.</li>
+          </ul>
+          <p>From the share sheet, a file goes only to the app or the person you pick. After that, the privacy policy of whoever receives it applies, not this one. The app keeps a working copy of the last export, video and picture in its temporary storage on the phone, which isn’t part of a backup and which the phone clears when it needs the space.</p>
+        </section>
 
-    <section aria-labelledby="deleting">
-      <h2 id="deleting">Deleting your data</h2>
-      <ul>
-        <li>Reset all data, in Settings, removes your records and settings. Snapshots are kept on purpose, so that a reset made by mistake can be undone.</li>
-        <li>Deleting the app removes everything it stored on the phone, snapshots included.</li>
-        <li>A copy inside a phone backup stays there until that backup is replaced or you delete it.</li>
-        <li>Files you exported or shared are yours to delete wherever you put them.</li>
-      </ul>
-      <p>Because the developer holds no data about you, there is nothing to request, correct or delete on the developer's side.</p>
-    </section>
+        <section id="permissions" aria-labelledby="permissions-title">
+          <h2 id="permissions-title">Permissions</h2>
+          <p>The app asks for no permissions when you install or open it, and none when you add photos: the picker is part of iOS. If you choose Save Image or Save Video in the share sheet, iOS asks once whether the app may add to your Photos. That permission only lets the app add a file. It can’t see your photos with it.</p>
+        </section>
 
-    <section aria-labelledby="children">
-      <h2 id="children">Children</h2>
-      <p>The app is not aimed at children. It collects nothing from anyone, children included.</p>
-    </section>
+        <section id="rating" aria-labelledby="rating-title">
+          <h2 id="rating-title">Ratings</h2>
+          <p>Once, after you’ve used the app for a while, it may ask iOS to show the App Store’s rating window. That window belongs to Apple. The app isn’t told what you tapped, or whether you saw it at all.</p>
+        </section>
 
-    <section aria-labelledby="changes">
-      <h2 id="changes">Changes</h2>
-      <p>If this policy changes, the new version is published at the same address with a new date. A later version of the app that handled data differently (an optional account, for instance) would come with its own policy, published before that version is released.</p>
-    </section>
+        <section id="others" aria-labelledby="others-title">
+          <h2 id="others-title">Other parties</h2>
+          <p>The app contains no third-party code that collects data: no analytics, no advertising and no crash reporting. The open-source components it’s built with run on your phone. They’re listed in the app under Settings, About, Open-source licences.</p>
+          <p>Apple runs the store the app comes from. Depending on your own settings with Apple, it may show the developer figures such as the number of installs and crash reports. Those come from Apple under its privacy policy. The app adds nothing to them.</p>
+        </section>
 
-    <section aria-labelledby="website">
-      <h2 id="website">This website</h2>
-      <p>The website has no cookies, no analytics and no scripts, and it loads nothing from other sites. It is served by GitHub Pages, which, like any web host, sees the internet address a page is requested from.</p>
-    </section>
+        <section id="deleting" aria-labelledby="deleting-title">
+          <h2 id="deleting-title">Deleting your data</h2>
+          <ul>
+            <li>You can delete a photo, a memory or a trip at any time. Saved copies made before that still hold the words until newer copies take their place, and the photos of a deleted trip are deleted once no saved copy could bring the trip back.</li>
+            <li>If you only take a country or a place off your list, the app keeps its year, stars, memory and photos, so they’re there if you add it again. If you want those gone too, delete them first.</li>
+            <li>Reset all data, in Settings, removes your records, your settings and your photos. The photos are deleted for good. Saved copies of the rest are kept on purpose, so that a reset made by mistake can be undone.</li>
+            <li>Deleting the app removes everything it stored on the phone, saved copies included.</li>
+            <li>A copy inside a phone backup stays there until that backup is replaced or you delete it.</li>
+            <li>Files you exported or shared are yours to delete wherever you put them.</li>
+          </ul>
+          <p>Because the developer holds no data about you, there’s nothing to request, correct or delete on the developer’s side.</p>
+        </section>
 
-    <section aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
-      <p>David Prasinos, prasinosdavid@gmail.com</p>
-    </section>
+        <section id="children" aria-labelledby="children-title">
+          <h2 id="children-title">Children</h2>
+          <p>The app isn’t aimed at children. It collects nothing from anyone, children included.</p>
+        </section>
+
+        <section id="changes" aria-labelledby="changes-title">
+          <h2 id="changes-title">Changes</h2>
+          <p>If this policy changes, the new version is published at the same address with a new date. A later version of the app that handled data differently (an optional account, for instance) would come with its own policy, published before that version is released.</p>
+        </section>
+
+        <section id="website" aria-labelledby="website-title">
+          <h2 id="website-title">This website</h2>
+          <p>The website has no cookies, no analytics and no scripts, and it loads nothing from other sites. It’s served by GitHub Pages, which, like any web host, sees the internet address a page is requested from.</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p>David Prasinos, <a href="mailto:prasinosdavid@gmail.com">prasinosdavid@gmail.com</a></p>
+        </section>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -127,9 +172,10 @@
       <ul>
         <li><a href="../">Home</a></li>
         <li><a href="../support/">Support</a></li>
+        <li><a href="https://apps.apple.com/app/id6820125002">App Store</a></li>
       </ul>
     </nav>
-    <p class="quiet credits">Set in Space Grotesk and JetBrains Mono, under the SIL Open Font License: <a href="../assets/fonts/SpaceGrotesk-OFL.txt">Space Grotesk licence</a>, <a href="../assets/fonts/JetBrainsMono-OFL.txt">JetBrains Mono licence</a>. This site has no cookies and no scripts, and loads nothing from other sites.</p>
+    <p class="quiet">Headings are set in Barlow Condensed, under the <a href="../assets/fonts/BarlowCondensed-OFL.txt">SIL Open Font License</a>. The Earth: NASA Earth Observatory, Blue Marble Next Generation (Reto Stöckli). NASA doesn’t endorse this app. This site has no cookies and no scripts, and loads nothing from other sites.</p>
   </div>
 </footer>
 </body>
