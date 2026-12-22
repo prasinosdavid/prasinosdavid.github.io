@@ -40,8 +40,9 @@
 <main id="main" class="sheet">
   <div class="wrap prose">
     <h1>Privacy policy</h1>
+    <!-- Set this to the day the page goes live, here and in docs/PRIVACY-OFFLINE.md. -->
     <p class="quiet dated">Effective <time datetime="2026-12-21">21 December 2026</time></p>
-    <p class="summary">The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet. Your countries, trips, memories and photos stay on your phone unless you send them somewhere yourself.</p>
+    <p class="summary">The app collects nothing. It has no account, no ads and no analytics, and it never connects to the internet. Your countries, trips, memories and photos stay on your phone, and in the phone’s own backup if you use one, unless you send them somewhere yourself.</p>
 
     <div class="columns">
       <nav class="toc" aria-label="On this page">
@@ -58,6 +59,8 @@
           <li><a href="#rating">Ratings</a></li>
           <li><a href="#others">Other parties</a></li>
           <li><a href="#deleting">Deleting your data</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes">Changes</a></li>
           <li><a href="#website">This website</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -70,9 +73,9 @@
             <li>The countries and territories you mark as Visited or Want to go, with the year, the stars, the memory and the note you add.</li>
             <li>The cities and towns you mark the same way, with the same details, and the name, region and position the app needs to show each one. The list of about 35,000 cities and towns comes with the app itself (from GeoNames). A place you add yourself is kept with the name you gave it.</li>
             <li>The US states you mark, with the year if you add one.</li>
-            <li>The trips you make: the name, the dates, the countries and places in it and their order, and a note.</li>
+            <li>Your trips: for each one the name, the dates, the countries and places in their order, and a note.</li>
             <li>The photos you add to a country, a place or a trip. More about them below.</li>
-            <li>Your settings: map colour, the switches in Settings, your choices on the Share screen, and the name for your picture and video, if you enter one. Also a few things the app keeps for itself, such as the days it was opened, so that it asks for a rating at most once.</li>
+            <li>Your settings: map colour, the switches in Settings, your choices on the Share screen, and the name for your picture and video, if you enter one. Also a few things the app keeps for itself, such as the days you’ve opened it and whether it has asked you for a rating.</li>
             <li>The last eight things you opened from Search, so you can find them again.</li>
             <li>Saved copies: up to twelve earlier copies of your records, without the photos, saved automatically so that a mistake can be undone.</li>
             <li>If the file that holds your records can no longer be read and you choose to start again from a saved copy, the unreadable file is set aside, not deleted. The app keeps at most three such files.</li>
@@ -84,7 +87,7 @@
           <h2 id="photos-title">Your photos</h2>
           <p>When you add a photo, iOS shows its own photo picker and hands the app only the photos you choose. The app can’t see the rest of your library.</p>
           <p>The app keeps its own copy of each photo you choose. The copy is made smaller, and everything hidden in the file is left out: the location, the time and the camera. The original in your library isn’t changed.</p>
-          <p>The copies stay in the app’s storage on your phone. They leave it only in your phone’s own backup, if you have one, or when you share one yourself. They’re never in an exported file, in a saved copy, in the widget, or in the picture and the video you make on the Share screen.</p>
+          <p>The copies stay in the app’s storage on your phone. They leave it only in your phone’s own backup, in the transfer to a new iPhone, or when you share one yourself. They’re never in an exported file, in a saved copy, in the widget, or in the picture and the video you make on the Share screen.</p>
         </section>
 
         <section id="widget" aria-labelledby="widget-title">
@@ -99,7 +102,7 @@
 
         <section id="backup" aria-labelledby="backup-title">
           <h2 id="backup-title">Your phone’s own backup</h2>
-          <p>If you’ve turned on iCloud Backup, or you back up your iPhone to a computer, that backup includes the app’s data, your photos in the app among it, as it does for other apps. The backup is run by Apple under its terms. The app plays no part in it, and the developer can’t see it.</p>
+          <p>If you’ve turned on iCloud Backup, or you back up your iPhone to a computer, that backup includes what’s in the app, photos too, as it does for other apps. So does the transfer when you set up a new iPhone from this one. The backup is run by Apple under its terms. The app plays no part in it, and the developer can’t see it.</p>
           <p>To leave the app out of iCloud Backup, open your iPhone’s Settings, tap your name, then iCloud, find the list of backups in the storage settings, choose this iPhone, and switch the app off in the list of apps. Apple moves these screens between iOS versions; searching Settings for “Backups” finds them. If you’d rather keep your own copy, use Export to a file in the app’s Settings, and store the file where you like. Photos aren’t in that file.</p>
         </section>
 
@@ -107,7 +110,7 @@
           <h2 id="send-title">Things you choose to send</h2>
           <ul>
             <li><strong>Export to a file</strong> writes your countries, places, US states and trips, with their years, stars, memories and notes, to a file and hands it to your phone’s share sheet. Your photos aren’t in it.</li>
-            <li><strong>The picture and the video</strong> are made on your phone and handed to the share sheet. They show the countries you’ve visited and their names, how many there are, and your name if you entered one. If you switch it on, the picture also says how much of the world that is, or how many US states you’ve been to. The video also shows the years you entered. Your memories, notes and photos are never in them.</li>
+            <li><strong>The picture and the video</strong> are made on your phone and handed to the share sheet. They show the countries you’ve visited and their names, how many there are, and your name if you entered one. Two switches, both off to begin with, add how much of the world that is and how many US states you’ve been to. The video also shows the years you entered. Your memories, notes and photos are never in them.</li>
             <li><strong>One of your photos</strong> goes to the share sheet only when you open it and share it.</li>
           </ul>
           <p>From the share sheet, a file goes only to the app or the person you pick. After that, the privacy policy of whoever receives it applies, not this one. The app keeps a working copy of the last export, video and picture in its temporary storage on the phone, which isn’t part of a backup and which the phone clears when it needs the space.</p>
@@ -115,7 +118,7 @@
 
         <section id="permissions" aria-labelledby="permissions-title">
           <h2 id="permissions-title">Permissions</h2>
-          <p>The app asks for no permissions when you install or open it, and none when you add photos: the picker is part of iOS. If you choose Save Image or Save Video in the share sheet, iOS asks once whether the app may add to your Photos. That permission only lets the app add a file. It can’t see your photos with it.</p>
+          <p>The app asks for no permissions when you install or open it, and none when you add photos: the picker is part of iOS. If you choose Save Image or Save Video in the share sheet, iOS asks once whether the app may add to your Photos. That permission only lets the app add a file. It doesn’t let the app see your photos.</p>
         </section>
 
         <section id="rating" aria-labelledby="rating-title">
@@ -132,9 +135,9 @@
         <section id="deleting" aria-labelledby="deleting-title">
           <h2 id="deleting-title">Deleting your data</h2>
           <ul>
-            <li>You can delete a photo, a memory or a trip at any time. Saved copies made before that still hold the words until newer copies take their place, and the photos of a deleted trip are deleted once no saved copy could bring the trip back.</li>
+            <li>You can delete a photo, a memory or a trip at any time. Saved copies made before that still hold the words until newer copies take their place. If you delete a trip, or a place you added yourself, its photos go too, once no saved copy could bring it back.</li>
             <li>If you only take a country or a place off your list, the app keeps its year, stars, memory and photos, so they’re there if you add it again. If you want those gone too, delete them first.</li>
-            <li>Reset all data, in Settings, removes your records, your settings and your photos. The photos are deleted for good. Saved copies of the rest are kept on purpose, so that a reset made by mistake can be undone.</li>
+            <li>Reset all data, in Settings, removes your records, your settings and your photos. The photos are deleted for good. Saved copies of your records, without the photos, are kept on purpose, so that a reset made by mistake can be undone.</li>
             <li>Deleting the app removes everything it stored on the phone, saved copies included.</li>
             <li>A copy inside a phone backup stays there until that backup is replaced or you delete it.</li>
             <li>Files you exported or shared are yours to delete wherever you put them.</li>
